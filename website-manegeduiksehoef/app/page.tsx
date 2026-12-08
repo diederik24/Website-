@@ -471,60 +471,41 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
             {/* Feature 1 */}
             <motion.div
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="rounded-2xl bg-white p-8 shadow-lg transition-shadow duration-300 hover:shadow-xl"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               whileHover={{ y: -10 }}
             >
-              <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-                <Heart className="w-8 h-8 text-pink-600" />
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-pink-100">
+                <Heart className="h-8 w-8 text-pink-600" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">
+              <h3 className="mb-4 text-center text-2xl font-bold text-gray-900">
                 Passie & Liefde
               </h3>
-              <p className="text-gray-600 text-center">
+              <p className="text-center text-gray-600">
                 Onze paarden worden behandeld met de grootste liefde en zorg. Elke dag opnieuw.
               </p>
             </motion.div>
 
             {/* Feature 2 */}
             <motion.div
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="rounded-2xl bg-white p-8 shadow-lg transition-shadow duration-300 hover:shadow-xl"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               whileHover={{ y: -10 }}
             >
-              <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-                <Award className="w-8 h-8 text-pink-600" />
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-pink-100">
+                <Users className="h-8 w-8 text-pink-600" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">
-                Professionele Begeleiding
-              </h3>
-              <p className="text-gray-600 text-center">
-                Ervaren instructeurs die je helpen groeien in je ruitercarrière.
-              </p>
-            </motion.div>
-
-            {/* Feature 3 */}
-            <motion.div
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              whileHover={{ y: -10 }}
-            >
-              <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-                <Users className="w-8 h-8 text-pink-600" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">
+              <h3 className="mb-4 text-center text-2xl font-bold text-gray-900">
                 Gemeenschap
               </h3>
-              <p className="text-gray-600 text-center">
+              <p className="text-center text-gray-600">
                 Word onderdeel van onze warme ruiterfamilie en maak vrienden voor het leven.
               </p>
             </motion.div>
