@@ -331,6 +331,34 @@ a img {
   pointer-events: none;
 }
 
+/* Verticale kerstslinger (draait de horizontale asset) */
+.kerstslinger-verticaal {
+  --slinger-dikte: clamp(64px, 16vw, 96px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: var(--slinger-dikte);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.kerstslinger-verticaal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--slinger-dikte);
+  width: 100vh;
+  height: var(--slinger-dikte);
+  background-image: url('/assets/kerstslinger.png');
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+  transform: rotate(90deg);
+  transform-origin: top left;
+}
+
 /* Feestdagen: roze → kerstrood */
 html.feestdagen {
   --kerst-rood: #b21911;

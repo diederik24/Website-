@@ -249,7 +249,7 @@ const Navbar = () => {
           {/* Mobile menu button */}
           <TouchOptimizedButton
             onClick={toggleMenu}
-            className="md:hidden p-3 rounded-xl text-gray-700 hover:text-pink-600 hover:bg-pink-50 transition-colors"
+            className="md:hidden p-3 text-gray-700 transition-colors hover:text-pink-600 hover:bg-transparent"
           >
             <AnimatePresence mode="wait">
               {isMenuOpen ? (
@@ -287,46 +287,33 @@ const Navbar = () => {
 
       {/* Mobile Navigation Menu */}
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
-        <div className="flex flex-col h-full bg-gradient-to-br from-pink-50 via-white to-rose-50 relative">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ec4899' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }} />
-          </div>
-          {/* Header met logo */}
-          <div className="flex items-center justify-between p-6 bg-gradient-to-r from-pink-500 to-rose-500 text-white">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                <span className="text-2xl">🐴</span>
-              </div>
-              <div>
-                <h2 className="text-xl font-bold">Manege Duikse Hoef</h2>
-                <p className="text-pink-100 text-sm">Menu</p>
-              </div>
-            </div>
+        <div className="relative flex h-full flex-col bg-white">
+          {isFeestdagen && (
             <div
-              onClick={() => {
-                console.log('X button clicked!')
-                setIsMenuOpen(false)
-              }}
-              style={{
-                padding: '12px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                cursor: 'pointer',
-                minHeight: '48px',
-                minWidth: '48px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                touchAction: 'manipulation',
-                position: 'relative',
-                zIndex: 50
-              }}
-            >
-              <X className="w-6 h-6 text-white" />
+              className="kerstslinger-verticaal -translate-x-1/2"
+              aria-hidden="true"
+            />
+          )}
+          {/* Header: wit + kerstlogo zonder kader */}
+          <div className="relative z-10 flex items-center justify-between border-b border-gray-200 bg-white px-5 py-4">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <Image
+                src={navbarLogo}
+                alt="Manege Duikse Hoef"
+                width={160}
+                height={54}
+                className="h-12 w-auto object-contain"
+                unoptimized={navbarLogo.includes('fijne-feestdagen')}
+              />
             </div>
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex shrink-0 items-center justify-center p-2"
+              aria-label="Menu sluiten"
+            >
+              <X className="h-6 w-6 text-gray-700" />
+            </button>
           </div>
           
           {/* Navigation Items */}
@@ -375,8 +362,8 @@ const Navbar = () => {
                   rel="noopener noreferrer"
                   className="block w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-5 rounded-2xl font-bold hover:from-pink-600 hover:to-rose-600 transition-all duration-300 flex items-center justify-center gap-3 text-lg shadow-xl hover:shadow-2xl transform hover:scale-105"
                 >
-                  <ShoppingBag className="w-6 h-6" />
-                  <span>🛍️ Webshop</span>
+                  <ShoppingBag className="h-6 w-6 text-white" />
+                  <span>Webshop</span>
                 </a>
               </TouchOptimizedButton>
             </motion.div>
@@ -389,23 +376,23 @@ const Navbar = () => {
               className="pt-6 mt-6 border-t border-pink-200"
             >
               <div className="space-y-4">
-                <h3 className="text-lg font-bold text-gray-800 mb-3">📞 Contact</h3>
+                <h3 className="mb-3 text-lg font-bold text-gray-800">Contact</h3>
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl shadow-sm">
-                    <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                      <Phone className="w-5 h-5 text-green-600" />
+                  <div className="flex items-center gap-3 rounded-xl bg-gray-50 p-3 shadow-sm">
+                    <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-full bg-green-100">
+                      <Phone className="h-5 w-5 text-green-600" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-semibold text-gray-800">+31 683013509</p>
                       <p className="text-sm text-gray-600">Bel ons direct</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl shadow-sm">
-                    <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                      <Mail className="w-5 h-5 text-blue-600" />
+                  <div className="flex items-center gap-3 rounded-xl bg-gray-50 p-3 shadow-sm">
+                    <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-full bg-blue-100">
+                      <Mail className="h-5 w-5 text-blue-600" />
                     </div>
-                    <div>
-                      <p className="font-semibold text-gray-800">info@manegeduiksehoef.nl</p>
+                    <div className="min-w-0">
+                      <p className="break-all font-semibold text-gray-800">info@manegeduiksehoef.nl</p>
                       <p className="text-sm text-gray-600">Stuur een e-mail</p>
                     </div>
                   </div>

@@ -111,26 +111,26 @@ export const MobileMenu = ({ isOpen, onClose, children }: MobileMenuProps) => {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 md:hidden"
+      className="fixed inset-x-0 bottom-0 top-8 z-40 md:hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: isOpen ? 1 : 0 }}
       transition={{ duration: 0.3 }}
       style={{ pointerEvents: isOpen ? 'auto' : 'none' }}
     >
-      {/* Backdrop */}
+      {/* Backdrop — begint onder de contactbalk */}
       <motion.div
         className="absolute inset-0 bg-black/40 backdrop-blur-md"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: isOpen ? 1 : 0 }}
       />
-      
+
       {/* Menu Panel */}
       <motion.div
-        className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl border-l border-gray-200"
+        className="absolute right-0 top-0 h-full w-80 max-w-[85vw] border-l border-gray-200 bg-white shadow-2xl"
         initial={{ x: '100%' }}
         animate={{ x: isOpen ? 0 : '100%' }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
       >
         {children}
       </motion.div>
