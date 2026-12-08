@@ -1,6 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendBuitenritSignupEmail, BuitenritSignupData } from '@/lib/buitenrit-email'
 import { getBuitenritOptie } from '@/lib/buitenrit-opties'
+import {
+  checkSignupCapacity,
+  saveBuitenritAanmelding,
+  syncAgendaCapacityForDatum,
+} from '@/lib/buitenrit-db'
+
+function toMysqlDate(year: number, monthIndex: number, day: number) {
+  const m = String(monthIndex + 1).padStart(2, '0')
+  const d = String(day).padStart(2, '0')
+  return `${year}-${m}-${d}`
+}
 
 type RiderInput = { lengte?: string; gewicht?: string }
 
@@ -86,6 +97,12 @@ export async function POST(request: NextRequest) {
       )
     }
     
+    const ritDatum = toMysqlDate(selectedDate.year, selectedDate.month, selectedDate.day)
+    const capacity = await checkSignupCapacity(ritDatum, personsCount)
+    if (!capacity.ok) {
+      return NextResponse.json({ error: capacity.error }, { status: 400 })
+    }
+
     // Formulier data voorbereiden
     const formData: BuitenritSignupData = {
       name: name.trim(),
@@ -106,13 +123,33 @@ export async function POST(request: NextRequest) {
       }
     }
     
-    // E-mail verzenden
-    const result = await sendBuitenritSignupEmail(formData)
+    // Opslaan in MySQL
+    let aanmeldingId: number | null = null
+    try {
+      aanmeldingId = await saveBuitenritAanmelding(formData)
+      await syncAgendaCapacityForDatum(ritDatum)
+    } catch (dbError) {
+      console.error('Database save error:', dbError)
+      return NextResponse.json(
+        { error: 'Aanmelding kon niet worden opgeslagen. Probeer het later opnieuw.' },
+        { status: 500 }
+      )
+    }
+
+    // E-mail verzenden (falen mag aanmelding niet ongedaan maken)
+    let messageId: string | undefined
+    try {
+      const result = await sendBuitenritSignupEmail(formData)
+      messageId = result.messageId
+    } catch (emailError) {
+      console.error('Email send error after DB save:', emailError)
+    }
     
     return NextResponse.json({
       success: true,
       message: 'Je aanmelding is succesvol verzonden! Wij nemen zo snel mogelijk contact met je op.',
-      messageId: result.messageId
+      aanmeldingId,
+      messageId
     })
     
   } catch (error) {

@@ -4,7 +4,16 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react'
 
+function isFeestdagenPeriode(date = new Date()) {
+  const year = date.getFullYear()
+  const start = new Date(year, 11, 1, 0, 0, 0, 0)
+  const end = new Date(year, 11, 26, 23, 59, 59, 999)
+  return date >= start && date <= end
+}
+
 export default function ContactPage() {
+  const isFeestdagen = isFeestdagenPeriode()
+
   const [formData, setFormData] = useState({
     naam: '',
     email: '',
@@ -212,7 +221,9 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-rose-50 pt-32">
+    <div
+      className={`min-h-screen pt-32 ${isFeestdagen ? 'bg-transparent' : 'bg-[#143221]'}`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header */}
         <motion.div
@@ -221,11 +232,11 @@ export default function ContactPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
-            Neem <span className="text-pink-600">Contact</span> Op
+          <h1 className="mb-6 text-4xl font-bold text-white md:text-6xl">
+            Neem <span className="text-rose-200">Contact</span> Op
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Heeft u vragen over onze lessen, pensionstalling of andere diensten? 
+          <p className="mx-auto max-w-3xl text-xl text-white/85">
+            Heeft u vragen over onze lessen, pensionstalling of andere diensten?
             Wij helpen u graag verder!
           </p>
         </motion.div>

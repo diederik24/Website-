@@ -9,15 +9,19 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@lottiefiles/dotlottie-react": "^0.22.3",
     "@types/nodemailer": "^7.0.1",
+    "bcryptjs": "^3.0.3",
     "framer-motion": "^10.16.16",
     "lucide-react": "^0.294.0",
+    "mysql2": "^3.24.2",
     "next": "14.0.4",
     "nodemailer": "^7.0.6",
     "react": "^18",
     "react-dom": "^18"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

@@ -74,9 +74,9 @@ export async function sendBuitenritSignupEmail(formData: BuitenritSignupData) {
   const timeString = formData.selectedDate.type === 'arrangement' ? '09:15 - 12:00' : ritDuur
   const totalPrice = (parseInt(formData.persons) * priceNumber).toFixed(2).replace('.', ',')
   
-  // Aankomst: altijd 9:30 aanwezig
+  // Aankomsttijd: altijd 9:30 aanwezig
   const startTime = formData.selectedDate.type === 'arrangement' ? '09:15' : '10:00'
-
+  
   // Maak Google Calendar link
   const startDate = new Date(formData.selectedDate.year, formData.selectedDate.month, formData.selectedDate.day)
   const [startHour, startMinute] = startTime.split(':').map(Number)

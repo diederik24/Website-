@@ -3,13 +3,30 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { Menu, X, Phone, Mail, MapPin, Clock, Instagram, Facebook, Star, ShoppingBag } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MobileMenu, TouchOptimizedButton } from './MobileOptimizations'
 
 const Navbar = () => {
+  const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const isFeestdagenPeriode = () => {
+    const today = new Date()
+    const year = today.getFullYear()
+    const festiveStart = new Date(year, 11, 1, 0, 0, 0, 0)
+    const festiveEnd = new Date(year, 11, 26, 23, 59, 59, 999)
+    return today >= festiveStart && today <= festiveEnd
+  }
+
+  const getNavbarLogo = () =>
+    isFeestdagenPeriode()
+      ? '/navbar-logo-fijne-feestdagen.png'
+      : '/navbar-logo.png'
+
+  const [navbarLogo] = useState(getNavbarLogo)
+  const [isFeestdagen] = useState(isFeestdagenPeriode)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +35,11 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Geen website-navigatie op admin-pagina's
+  if (pathname?.startsWith('/admin')) {
+    return null
+  }
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -28,7 +50,6 @@ const Navbar = () => {
     { href: '/lessen', label: 'Lessen' },
     { href: '/buitenritten', label: 'Buitenritten' },
     { href: '/pensionstalling', label: 'Pensionstalling' },
-    { href: '/onze-paarden', label: 'Onze Paarden' }
   ]
 
   return (
@@ -151,12 +172,10 @@ const Navbar = () => {
         </div>
       </motion.div>
       
-      {/* Main Navigation */}
+      {/* Main Navigation — solide wit, geen doorschijnende blur */}
       <motion.nav 
-        className={`fixed top-8 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white/90 backdrop-blur-xl shadow-2xl border-b border-pink-200/50' 
-            : 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200'
+        className={`fixed top-8 left-0 right-0 z-40 bg-white transition-shadow duration-300 ${
+          isScrolled ? 'shadow-2xl' : 'shadow-lg'
         }`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
@@ -172,11 +191,13 @@ const Navbar = () => {
           >
             <Link href="/" className="flex items-center">
               <Image
-                src="/navbar-logo.png"
+                src={navbarLogo}
                 alt="Manege Duikse Hoef"
-                width={200}
-                height={80}
-                className="h-16 w-auto object-contain"
+                width={280}
+                height={93}
+                className="h-14 w-auto object-contain md:h-16"
+                priority
+                unoptimized={navbarLogo.includes('fijne-feestdagen')}
                 draggable={false}
                 onDragStart={(e) => e.preventDefault()}
                 onContextMenu={(e) => e.preventDefault()}
@@ -256,6 +277,13 @@ const Navbar = () => {
           </TouchOptimizedButton>
         </div>
       </div>
+
+      {isFeestdagen && (
+        <div
+          className="navbar-kerst-rand pointer-events-none absolute bottom-0 left-0 right-0 h-3 w-full"
+          aria-hidden="true"
+        />
+      )}
 
       {/* Mobile Navigation Menu */}
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)}>

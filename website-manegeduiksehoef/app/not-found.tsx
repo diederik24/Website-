@@ -85,7 +85,6 @@ export default function NotFound() {
                 { href: '/lessen', label: 'Lessen' },
                 { href: '/buitenritten', label: 'Buitenritten' },
                 { href: '/pensionstalling', label: 'Pensionstalling' },
-                { href: '/onze-paarden', label: 'Onze Paarden' },
               ].map((link, index) => (
                 <motion.div
                   key={link.href}

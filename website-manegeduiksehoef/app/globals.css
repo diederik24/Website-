@@ -319,3 +319,269 @@ a img {
   width: 100%;
   min-height: 100vh;
 }
+
+.kerstslinger {
+  width: 100%;
+  height: clamp(90px, 14vw, 180px);
+  background-image: url('/assets/kerstslinger.png');
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+/* Feestdagen: roze → kerstrood */
+html.feestdagen {
+  --kerst-rood: #b21911;
+  --kerst-rood-donker: #8f140e;
+  --kerst-rood-diep: #6e100b;
+  --kerst-rood-licht: #f3d0cd;
+  --kerst-rood-zacht: #f9e8e7;
+}
+
+html.feestdagen .bg-pink-50,
+.feestdagen .bg-pink-50 {
+  background-color: var(--kerst-rood-zacht) !important;
+}
+html.feestdagen .bg-pink-100,
+.feestdagen .bg-pink-100 {
+  background-color: var(--kerst-rood-licht) !important;
+}
+html.feestdagen .bg-pink-200\/20,
+.feestdagen .bg-pink-200\/20 {
+  background-color: rgb(178 25 17 / 0.2) !important;
+}
+html.feestdagen .bg-pink-300\/15,
+.feestdagen .bg-pink-300\/15 {
+  background-color: rgb(178 25 17 / 0.15) !important;
+}
+html.feestdagen .bg-pink-500,
+.feestdagen .bg-pink-500,
+html.feestdagen .hover\:bg-pink-500:hover,
+.feestdagen .hover\:bg-pink-500:hover {
+  background-color: var(--kerst-rood) !important;
+}
+html.feestdagen .bg-pink-600,
+.feestdagen .bg-pink-600,
+html.feestdagen .hover\:bg-pink-600:hover,
+.feestdagen .hover\:bg-pink-600:hover {
+  background-color: var(--kerst-rood-donker) !important;
+}
+html.feestdagen .bg-pink-700,
+.feestdagen .bg-pink-700,
+html.feestdagen .hover\:bg-pink-700:hover,
+.feestdagen .hover\:bg-pink-700:hover {
+  background-color: var(--kerst-rood-diep) !important;
+}
+html.feestdagen .bg-rose-50,
+.feestdagen .bg-rose-50 {
+  background-color: var(--kerst-rood-zacht) !important;
+}
+html.feestdagen .text-pink-100,
+.feestdagen .text-pink-100 {
+  color: #f3c5ce !important;
+}
+html.feestdagen .text-pink-200,
+.feestdagen .text-pink-200,
+html.feestdagen .hover\:text-pink-200:hover,
+.feestdagen .hover\:text-pink-200:hover {
+  color: #f3c5ce !important;
+}
+html.feestdagen .text-pink-500,
+.feestdagen .text-pink-500,
+html.feestdagen .fill-pink-500,
+.feestdagen .fill-pink-500 {
+  color: var(--kerst-rood) !important;
+  fill: var(--kerst-rood) !important;
+}
+html.feestdagen .text-pink-600,
+.feestdagen .text-pink-600,
+html.feestdagen .hover\:text-pink-600:hover,
+.feestdagen .hover\:text-pink-600:hover {
+  color: var(--kerst-rood) !important;
+}
+html.feestdagen .text-pink-700,
+.feestdagen .text-pink-700 {
+  color: var(--kerst-rood-donker) !important;
+}
+html.feestdagen .border-pink-100,
+.feestdagen .border-pink-100 {
+  border-color: var(--kerst-rood-licht) !important;
+}
+html.feestdagen .border-pink-200,
+.feestdagen .border-pink-200,
+html.feestdagen .hover\:border-pink-200:hover,
+.feestdagen .hover\:border-pink-200:hover {
+  border-color: #e8a0ad !important;
+}
+html.feestdagen .border-pink-500,
+.feestdagen .border-pink-500 {
+  border-color: var(--kerst-rood) !important;
+}
+html.feestdagen .from-pink-500,
+.feestdagen .from-pink-500 {
+  --tw-gradient-from: #b21911 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(178 25 17 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+html.feestdagen .via-rose-500,
+.feestdagen .via-rose-500 {
+  --tw-gradient-to: rgb(143 20 14 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #8f140e var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+html.feestdagen .to-rose-500,
+.feestdagen .to-rose-500,
+html.feestdagen .to-pink-600,
+.feestdagen .to-pink-600 {
+  --tw-gradient-to: #8f140e var(--tw-gradient-to-position) !important;
+}
+html.feestdagen .hover\:from-pink-600:hover,
+.feestdagen .hover\:from-pink-600:hover {
+  --tw-gradient-from: #8f140e var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(143 20 14 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+html.feestdagen .hover\:to-rose-600:hover,
+.feestdagen .hover\:to-rose-600:hover {
+  --tw-gradient-to: #6e100b var(--tw-gradient-to-position) !important;
+}
+html.feestdagen .from-pink-50,
+.feestdagen .from-pink-50 {
+  --tw-gradient-from: #fbeaee var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(251 234 238 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+html.feestdagen .to-rose-50,
+.feestdagen .to-rose-50 {
+  --tw-gradient-to: #fbeaee var(--tw-gradient-to-position) !important;
+}
+html.feestdagen .from-pink-600,
+.feestdagen .from-pink-600 {
+  --tw-gradient-from: #8f140e var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(143 20 14 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+html.feestdagen .hover\:from-pink-50:hover,
+.feestdagen .hover\:from-pink-50:hover {
+  --tw-gradient-from: #fbeaee var(--tw-gradient-from-position) !important;
+}
+html.feestdagen .hover\:to-rose-50:hover,
+.feestdagen .hover\:to-rose-50:hover {
+  --tw-gradient-to: #fbeaee var(--tw-gradient-to-position) !important;
+}
+html.feestdagen .hover\:bg-pink-50:hover,
+.feestdagen .hover\:bg-pink-50:hover {
+  background-color: var(--kerst-rood-zacht) !important;
+}
+html.feestdagen .shadow-pink-200\/60,
+.feestdagen .shadow-pink-200\/60 {
+  --tw-shadow-color: rgb(178 25 17 / 0.35) !important;
+}
+html.feestdagen .shadow-pink-300\/70,
+.feestdagen .shadow-pink-300\/70 {
+  --tw-shadow-color: rgb(178 25 17 / 0.45) !important;
+}
+
+/*
+  Kersttrui-knoppen: rustig rood middenvlak (leesbaar)
+  + Fair Isle-bandjes alleen boven/onder
+*/
+.btn-kersttrui,
+.btn-kersttrui-alt {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: #b21911;
+  box-shadow:
+    0 10px 20px rgb(178 25 17 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+  transition:
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.btn-kersttrui::before,
+.btn-kersttrui::after,
+.btn-kersttrui-alt::before,
+.btn-kersttrui-alt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: repeat-x;
+  background-size: auto 10px;
+}
+
+/* Variant 1: diamant-band */
+.btn-kersttrui::before {
+  top: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Crect width='20' height='10' fill='%238f140e'/%3E%3Cpath fill='%23f3ebe3' d='M0 5l5-5h2L2 5l5 5H5zm10 0l5-5h2l-5 5 5 5h-2z'/%3E%3Cpath fill='%23143221' d='M5 5l2-2 2 2-2 2zm10 0l2-2 2 2-2 2z'/%3E%3C/svg%3E");
+}
+
+.btn-kersttrui::after {
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Crect width='20' height='10' fill='%238f140e'/%3E%3Cpath fill='%23143221' d='M0 0h20v2H0zm0 8h20v2H0z'/%3E%3Cpath fill='%23f3ebe3' d='M0 5l4-3h2L2 5l4 3H4zm10 0l4-3h2l-4 3 4 3h-2z'/%3E%3C/svg%3E");
+}
+
+/* Variant 2: zigzag + stippen-band */
+.btn-kersttrui-alt::before {
+  top: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Crect width='24' height='10' fill='%238f140e'/%3E%3Cpath fill='%23f3ebe3' d='M0 2l4 3 4-3 4 3 4-3 4 3 4-3v2l-4 3-4-3-4 3-4-3-4 3-4-3z'/%3E%3Ccircle cx='4' cy='8' r='1' fill='%23143221'/%3E%3Ccircle cx='12' cy='8' r='1' fill='%23143221'/%3E%3Ccircle cx='20' cy='8' r='1' fill='%23143221'/%3E%3C/svg%3E");
+}
+
+.btn-kersttrui-alt::after {
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Crect width='24' height='10' fill='%238f140e'/%3E%3Cpath fill='%23143221' d='M0 0h24v2H0z'/%3E%3Cpath fill='%23f3ebe3' d='M0 6l4-2 4 2 4-2 4 2 4-2 4 2v2l-4-2-4 2-4-2-4 2-4-2-4 2z'/%3E%3C/svg%3E");
+}
+
+.btn-kersttrui:hover,
+.btn-kersttrui-alt:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 28px rgb(178 25 17 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.btn-kersttrui > span,
+.btn-kersttrui-alt > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sneeuw: canvas/svg mag niet vervormen */
+.snowfall-col canvas,
+.snowfall-col svg,
+.snowfall-col-inner > div {
+  height: 100% !important;
+  width: auto !important;
+  max-width: none !important;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+/* Logo-vulling: glanzende kerstbal-texture */
+.hero-logo-kerst {
+  background-color: #b21911;
+  background-image: url('/assets/kerstbal-texture.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtiele gebreide kerstbomen-rand onder de navigatie */
+.navbar-kerst-rand {
+  height: 12px;
+  background-color: #f9e8e7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Crect width='28' height='12' fill='%23f9e8e7'/%3E%3Cg fill='%23143221'%3E%3Cpath d='M7 1l-4 3h2l-3 3h2l-3 3h12l-3-3h2l-3-3h2z'/%3E%3Crect x='6' y='10' width='2' height='2'/%3E%3Cpath d='M21 1l-4 3h2l-3 3h2l-3 3h12l-3-3h2l-3-3h2z'/%3E%3Crect x='20' y='10' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23b21911' opacity='0.7'%3E%3Ccircle cx='6' cy='4' r='0.7'/%3E%3Ccircle cx='8.5' cy='6' r='0.7'/%3E%3Ccircle cx='5.5' cy='7.5' r='0.7'/%3E%3Ccircle cx='20' cy='4' r='0.7'/%3E%3Ccircle cx='22.5' cy='6' r='0.7'/%3E%3Ccircle cx='19.5' cy='7.5' r='0.7'/%3E%3C/g%3E%3Cg stroke='%238f140e' stroke-width='0.35' opacity='0.25'%3E%3Cpath d='M0 2h28M0 5h28M0 8h28M0 11h28'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 28px 12px;
+  background-position: center bottom;
+}

@@ -288,7 +288,7 @@ async function testBuitenritEmail() {
                 </svg>
                 Belangrijk:
             </strong>
-            <p style="margin: 10px 0 0 0;">We verwachten je <strong>15 minuten van tevoren</strong> (om <strong>09:45</strong>) zodat we alles kunnen voorbereiden en je veiligheidsinstructies kunnen geven.</p>
+            <p style="margin: 10px 0 0 0;">We verwachten je <strong>30 minuten van tevoren</strong> (om <strong>09:30</strong>) zodat we alles kunnen voorbereiden en je veiligheidsinstructies kunnen geven.</p>
         </div>
 
         <div class="info-box">
@@ -385,7 +385,7 @@ async function testBuitenritEmail() {
         <div class="footer">
             <p>Manege Duikse Hoef<br>
             Duikse Hoef 6, 5175 PG Loon op Zand<br>
-            <a href="mailto:info@manegeduiksehoef.nl" style="color: #ec4899; text-decoration: none;">info@manegeduiksehoef.nl</a> | +31 620685310</p>
+            <a href="mailto:info@manegeduiksehoef.nl" style="color: #ec4899; text-decoration: none;">info@manegeduiksehoef.nl</a> | +31 683013509</p>
             <p style="margin-top: 10px; font-size: 11px; color: #999;">
                 Deze email is automatisch gegenereerd. Voor vragen kun je altijd contact met ons opnemen.
             </p>
@@ -404,7 +404,7 @@ Datum: ${DATUM}
 Tijd: ${TIJD}
 Duur: 1,5 uur
 
-Belangrijk: We verwachten je 15 minuten van tevoren (om 09:45) zodat we alles kunnen voorbereiden en je veiligheidsinstructies kunnen geven.
+Belangrijk: We verwachten je 30 minuten van tevoren (om 09:30) zodat we alles kunnen voorbereiden en je veiligheidsinstructies kunnen geven.
 
 Jouw Gegevens:
 Naam: ${NAAM}
@@ -434,7 +434,7 @@ Manege Duikse Hoef
 ---
 Manege Duikse Hoef
 Duikse Hoef 6, 5175 PG Loon op Zand
-info@manegeduiksehoef.nl | +31 620685310
+info@manegeduiksehoef.nl | +31 683013509
             `
         };
 

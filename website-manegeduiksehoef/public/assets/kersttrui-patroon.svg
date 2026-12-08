@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#b21911"/>
+  <!-- Breisteek-textuur -->
+  <g fill="#8f140e" opacity="0.35">
+    <path d="M0 0h2v2H0zm4 0h2v2H4zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2z"/>
+    <path d="M2 4h2v2H2zm4 0h2v2H6zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2zm8 0h2v2h-2zm4 0h2v2h-2z" transform="translate(0 4)"/>
+  </g>
+  <!-- Bovenband: witte zigzag -->
+  <path fill="#f4ece4" d="M0 8h4l4 4 4-4h4l4 4 4-4h4l4 4 4-4h4l4 4 4-4h4l4 4 4-4H64v4H0z"/>
+  <path fill="#143221" d="M0 14h64v2H0z"/>
+  <!-- Fair Isle ruiten -->
+  <g fill="#f4ece4">
+    <path d="M8 22l4-4 4 4-4 4zm16 0l4-4 4 4-4 4zm16 0l4-4 4 4-4 4zm16 0l4-4 4 4-4 4z"/>
+    <path d="M16 30l4-4 4 4-4 4zm16 0l4-4 4 4-4 4zm16 0l4-4 4 4-4 4z"/>
+  </g>
+  <g fill="#143221">
+    <path d="M12 26l2-2 2 2-2 2zm16 0l2-2 2 2-2 2zm16 0l2-2 2 2-2 2zm16 0l2-2 2 2-2 2z"/>
+    <path d="M20 34l2-2 2 2-2 2zm16 0l2-2 2 2-2 2zm16 0l2-2 2 2-2 2z"/>
+  </g>
+  <!-- Sneeuwvlok-stippen -->
+  <g fill="#f4ece4">
+    <circle cx="8" cy="40" r="1.2"/>
+    <circle cx="24" cy="40" r="1.2"/>
+    <circle cx="40" cy="40" r="1.2"/>
+    <circle cx="56" cy="40" r="1.2"/>
+    <circle cx="16" cy="44" r="1"/>
+    <circle cx="32" cy="44" r="1"/>
+    <circle cx="48" cy="44" r="1"/>
+  </g>
+  <!-- Onderband: groen-wit -->
+  <path fill="#143221" d="M0 48h64v3H0z"/>
+  <path fill="#f4ece4" d="M0 52h3l3 3 3-3h3l3 3 3-3h3l3 3 3-3h3l3 3 3-3h3l3 3 3-3h3l3 3 3-3h3l3 3 3-3h3v4H0z"/>
+  <path fill="#8f140e" d="M0 58h64v2H0z"/>
+  <!-- Extra breisteek-lijnen -->
+  <g stroke="#6e100b" stroke-width="0.6" opacity="0.25">
+    <path d="M0 2h64M0 6h64M0 18h64M0 28h64M0 36h64M0 46h64M0 62h64"/>
+  </g>
+</svg>

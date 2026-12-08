@@ -3,12 +3,13 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import Footer from '@/components/Footer'
 import VacationNotice from '@/components/VacationNotice'
 import GoogleReviews from '@/components/GoogleReviews'
 import { motion, useInView } from 'framer-motion'
 import { ArrowRight, Phone, Mail, MapPin, Clock, Instagram, Facebook, Users, Shield, Award, Heart, Star, Sparkles, Zap, Crown, Gem, Flower2, Sun, Moon, Calendar, Camera } from 'lucide-react'
-import WinterstopBanner from '@/components/WinterstopBanner'
+import AfscheidManegeBanner from '@/components/AfscheidManegeBanner'
+import FeestdagenBanner from '@/components/FeestdagenBanner'
+import KerstslingerBar from '@/components/KerstslingerBar'
 
 // Animated Counter Component
 function AnimatedCounter({ end, duration = 2000 }: { end: number; duration?: number }) {
@@ -35,61 +36,142 @@ function AnimatedCounter({ end, duration = 2000 }: { end: number; duration?: num
 }
 
 export default function Home() {
+  // Feesthero t/m 26 december (inclusief), daarna weer origineel
+  const today = new Date()
+  const year = today.getFullYear()
+  const festiveEnd = new Date(year, 11, 26, 23, 59, 59, 999)
+  const festiveStart = new Date(year, 11, 1, 0, 0, 0, 0)
+  const isFeestdagenHero = today >= festiveStart && today <= festiveEnd
+
   return (
     <>
       <VacationNotice />
-      {/* Enhanced Hero Section with Modern Design */}
-      <section className="hero-banner relative flex min-h-[70vh] items-center justify-center overflow-hidden">
-        {/* Pink Gradient Overlay */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-br from-pink-500/40 via-rose-500/50 to-pink-600/40"></div>
-        <div className="absolute inset-0 z-15 bg-gradient-to-t from-pink-900/20 via-transparent to-transparent"></div>
-        
-        {/* Logo Overlay */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center">
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0, scale: 0.8, y: 50 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 1, duration: 1.2, ease: "easeOut" }}
-          >
-            <motion.div
-              animate={{ 
-                y: [0, -10, 0],
-                rotate: [0, 1, -1, 0]
-              }}
-              transition={{ 
-                duration: 6, 
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              <Image
-                src="/logo.png"
-                alt="Manege Duikse Hoef"
-                width={400}
-                height={160}
-                className="mx-auto filter drop-shadow-2xl brightness-0 invert"
-                draggable={false}
-                onDragStart={(e) => e.preventDefault()}
-                onContextMenu={(e) => e.preventDefault()}
-              />
-            </motion.div>
-          </motion.div>
-        </div>
-        
-        
-      </section>
+      {/* Hero: feestdagen t/m 26 dec volledig zichtbaar (16:9), daarna origineel */}
+      {isFeestdagenHero ? (
+        <>
+          <div className="relative">
+            {/* z-0: sneeuw valt over de foto; logo zit erboven (z-30) */}
+            <section className="relative z-0 w-full overflow-hidden bg-transparent pt-[7rem]">
+              <div className="relative overflow-hidden">
+                <Image
+                  src="/hero-feestdagen.jpg"
+                  alt="Fijne feestdagen Manege Duikse Hoef"
+                  width={3840}
+                  height={2160}
+                  className="-mt-[15%] block h-auto w-full"
+                  sizes="100vw"
+                  priority
+                  draggable={false}
+                  onDragStart={(e) => e.preventDefault()}
+                  onContextMenu={(e) => e.preventDefault()}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-slate-900/25 via-blue-950/15 to-slate-900/30"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-blue-950/10"
+                  aria-hidden="true"
+                />
+              </div>
+            </section>
 
-      <WinterstopBanner />
+            {/* Logo alleen vanaf tablet/desktop; niet op mobile */}
+            <div className="pointer-events-none absolute inset-0 z-30 hidden items-start justify-center pt-[min(26vh,11rem)] md:flex md:pt-[9.5rem]">
+              <motion.div
+                className="px-6"
+                initial={{ opacity: 0, scale: 0.85, y: 24 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.9, ease: 'easeOut' }}
+              >
+                <motion.div
+                  className="hero-logo-kerst h-[200px] w-[200px] drop-shadow-2xl sm:h-[260px] sm:w-[260px] md:h-[320px] md:w-[320px] lg:h-[360px] lg:w-[360px]"
+                  style={{
+                    WebkitMaskImage: 'url(/footer-logo.png)',
+                    WebkitMaskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskImage: 'url(/footer-logo.png)',
+                    maskSize: 'contain',
+                    maskRepeat: 'no-repeat',
+                    maskPosition: 'center',
+                  }}
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                  role="img"
+                  aria-label="Manege Duikse Hoef"
+                />
+              </motion.div>
+            </div>
+          </div>
+          <div className="relative z-40 h-0 overflow-visible">
+            <div
+              className="kerstslinger pointer-events-none absolute left-0 top-0 w-full -translate-y-[58%]"
+              aria-hidden="true"
+            />
+          </div>
+        </>
+      ) : (
+        <section className="hero-banner relative flex min-h-[70vh] items-center justify-center overflow-hidden">
+          {/* Pink Gradient Overlay */}
+          <div className="absolute inset-0 z-10 bg-gradient-to-br from-pink-500/40 via-rose-500/50 to-pink-600/40"></div>
+          <div className="absolute inset-0 z-15 bg-gradient-to-t from-pink-900/20 via-transparent to-transparent"></div>
+          
+          {/* Logo Overlay */}
+          <div className="absolute inset-0 z-20 flex items-center justify-center">
+            <motion.div
+              className="text-center"
+              initial={{ opacity: 0, scale: 0.8, y: 50 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ delay: 1, duration: 1.2, ease: "easeOut" }}
+            >
+              <motion.div
+                animate={{ 
+                  y: [0, -10, 0],
+                  rotate: [0, 1, -1, 0]
+                }}
+                transition={{ 
+                  duration: 6, 
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Image
+                  src="/logo.png"
+                  alt="Manege Duikse Hoef"
+                  width={400}
+                  height={160}
+                  className="mx-auto filter drop-shadow-2xl brightness-0 invert"
+                  draggable={false}
+                  onDragStart={(e) => e.preventDefault()}
+                  onContextMenu={(e) => e.preventDefault()}
+                />
+              </motion.div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {!isFeestdagenHero && <FeestdagenBanner />}
+      <AfscheidManegeBanner />
 
       {/* Photo Gallery & Private Lesson Planner Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 relative overflow-hidden">
+      <section
+        className={`relative py-20 ${
+          isFeestdagenHero
+            ? 'z-30 overflow-visible bg-transparent'
+            : 'overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50'
+        }`}
+      >
+        {isFeestdagenHero && <KerstslingerBar placement="top" />}
         {/* Background Elements */}
         <div className="absolute inset-0">
           {[...Array(15)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-2 h-2 bg-blue-300 rounded-full opacity-40"
+              className={`absolute h-2 w-2 rounded-full opacity-40 ${
+                isFeestdagenHero ? 'bg-white/25' : 'bg-blue-300'
+              }`}
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
@@ -122,13 +204,29 @@ export default function Home() {
               animate={{ rotate: [0, 3, -3, 0] }}
               transition={{ duration: 6, repeat: Infinity }}
             >
-              <Camera className="w-10 h-10 text-blue-600" />
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-                Onze <span className="text-blue-600">Manege</span> in Beeld
+              <Camera
+                className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-blue-600'}`}
+              />
+              <h2
+                className={`text-4xl font-bold md:text-5xl ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                Onze{' '}
+                <span className={isFeestdagenHero ? 'text-white' : 'text-blue-600'}>
+                  Manege
+                </span>{' '}
+                in Beeld
               </h2>
-              <Star className="w-10 h-10 text-blue-600" />
+              <Star
+                className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-blue-600'}`}
+              />
             </motion.div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p
+              className={`mx-auto max-w-3xl text-xl ${
+                isFeestdagenHero ? 'text-white' : 'text-gray-600'
+              }`}
+            >
               Bekijk onze prachtige faciliteiten en ontdek waarom zoveel paardenliefhebbers voor ons kiezen
             </p>
           </motion.div>
@@ -290,11 +388,20 @@ export default function Home() {
       </section>
 
       {/* Floating Elements Section */}
-      <section className="py-20 bg-gradient-to-br from-pink-50 to-white relative overflow-hidden">
+      <section
+        className={`relative py-20 ${
+          isFeestdagenHero
+            ? 'z-30 overflow-visible bg-transparent'
+            : 'overflow-hidden bg-gradient-to-br from-pink-50 to-white'
+        }`}
+      >
+        {isFeestdagenHero && <KerstslingerBar placement="top" />}
         {/* Floating Background Elements */}
         <div className="absolute inset-0">
           <motion.div
-            className="absolute top-20 left-10 w-20 h-20 bg-pink-200 rounded-full opacity-20"
+            className={`absolute left-10 top-20 h-20 w-20 rounded-full opacity-20 ${
+              isFeestdagenHero ? 'bg-white' : 'bg-pink-200'
+            }`}
             animate={{
               y: [0, -20, 0],
               x: [0, 10, 0],
@@ -306,7 +413,9 @@ export default function Home() {
             }}
           />
           <motion.div
-            className="absolute top-40 right-20 w-16 h-16 bg-pink-300 rounded-full opacity-30"
+            className={`absolute right-20 top-40 h-16 w-16 rounded-full opacity-30 ${
+              isFeestdagenHero ? 'bg-white' : 'bg-pink-300'
+            }`}
             animate={{
               y: [0, 15, 0],
               x: [0, -15, 0],
@@ -319,7 +428,9 @@ export default function Home() {
             }}
           />
           <motion.div
-            className="absolute bottom-20 left-1/4 w-12 h-12 bg-pink-400 rounded-full opacity-25"
+            className={`absolute bottom-20 left-1/4 h-12 w-12 rounded-full opacity-25 ${
+              isFeestdagenHero ? 'bg-white' : 'bg-pink-400'
+            }`}
             animate={{
               y: [0, -25, 0],
               rotate: [0, 180, 360],
@@ -340,11 +451,22 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Waarom Kiezen voor 
-              <span className="text-pink-600"> Manege Duikse Hoef?</span>
+            <h2
+              className={`mb-6 text-4xl font-bold md:text-5xl ${
+                isFeestdagenHero ? 'text-white' : 'text-gray-900'
+              }`}
+            >
+              Waarom Kiezen voor
+              <span className={isFeestdagenHero ? 'text-white' : 'text-pink-600'}>
+                {' '}
+                Manege Duikse Hoef?
+              </span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p
+              className={`mx-auto max-w-3xl text-xl ${
+                isFeestdagenHero ? 'text-white' : 'text-gray-600'
+              }`}
+            >
               Ontdek wat ons tot een bijzondere manege maakt met onze unieke aanpak en passie voor paarden
             </p>
           </motion.div>
@@ -411,13 +533,22 @@ export default function Home() {
       </section>
 
       {/* Paardrijlessen Sectie */}
-      <section className="py-20 bg-white relative overflow-hidden">
+      <section
+        className={`relative py-20 ${
+          isFeestdagenHero
+            ? 'z-30 overflow-visible bg-transparent'
+            : 'overflow-hidden bg-white'
+        }`}
+      >
+        {isFeestdagenHero && <KerstslingerBar placement="top" />}
         {/* Background Elements */}
         <div className="absolute inset-0">
           {[...Array(10)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-2 h-2 bg-emerald-300 rounded-full opacity-40"
+              className={`absolute h-2 w-2 rounded-full opacity-40 ${
+                isFeestdagenHero ? 'bg-white' : 'bg-emerald-300'
+              }`}
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
@@ -445,215 +576,127 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <motion.div
-              className="inline-flex items-center gap-3 mb-6"
+              className="mb-6 inline-flex items-center gap-3"
               animate={{ rotate: [0, 2, -2, 0] }}
               transition={{ duration: 6, repeat: Infinity }}
             >
-              <Heart className="w-10 h-10 text-pink-600" />
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-                🐴 <span className="text-pink-600">Paardrijlessen</span>
+              <Heart className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-pink-600'}`} />
+              <h2
+                className={`text-4xl font-bold md:text-5xl ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                <span className={isFeestdagenHero ? 'text-white' : 'text-pink-600'}>
+                  Paardrijlessen
+                </span>
               </h2>
-              <Users className="w-10 h-10 text-pink-600" />
+              <Users className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-pink-600'}`} />
             </motion.div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Groepslessen voor volwassenen, privé- en duo-lessen op aanvraag, en buitenritten
+            <p
+              className={`mx-auto max-w-3xl text-xl ${
+                isFeestdagenHero ? 'text-white' : 'text-gray-600'
+              }`}
+            >
+              Wij hebben afscheid genomen van onze manegeactiviteiten. Lessen en buitenritten
+              zijn niet meer mogelijk. Onze pensionstalling blijft gewoon bestaan.
             </p>
           </motion.div>
 
-          {/* Key Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {/* Lessen & buitenritten */}
+          <div className="mx-auto max-w-xl text-center">
             <motion.div
-              className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
+              className="rounded-2xl bg-white p-6 shadow-xl"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              whileHover={{ y: -5 }}
             >
-              <Users className="w-10 h-10 text-pink-600 mb-4" />
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Lessen & buitenritten</h3>
-              <p className="text-gray-600 text-sm">
-                Geen groepslessen meer voor kinderen. Wel groepslessen voor volwassenen,
-                privé- en duo-lessen op aanvraag, en buitenritten.
+              <Users className="mx-auto mb-4 h-10 w-10 text-pink-600" />
+              <h3 className="mb-3 text-xl font-bold text-gray-900">Lessen & buitenritten</h3>
+              <p className="mb-6 text-sm text-gray-600">
+                Lessen volgen en buitenritten boeken is niet meer mogelijk. Bedankt voor alle
+                mooie jaren samen.
               </p>
-            </motion.div>
-
-            {/* Persoonlijke begeleiding */}
-            <motion.div
-              className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              whileHover={{ y: -5 }}
-            >
-              <div className="text-4xl mb-4">💝</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Persoonlijke begeleiding</h3>
-              <p className="text-gray-600 text-sm">In een ontspannen sfeer, op jouw tempo</p>
-            </motion.div>
-
-            {/* Extra aandacht voor verzorging */}
-            <motion.div
-              className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ y: -5 }}
-            >
-              <div className="text-4xl mb-4">🛁</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Extra aandacht voor verzorging</h3>
-              <p className="text-gray-600 text-sm">Poetsen, opzadelen, hoefverzorging en meer</p>
-            </motion.div>
-
-            {/* Alles leren over paarden */}
-            <motion.div
-              className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              whileHover={{ y: -5 }}
-            >
-              <div className="text-4xl mb-4">📚</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Alles leren over paarden</h3>
-              <p className="text-gray-600 text-sm">Gedrag, voeding en welzijn van je paard</p>
-            </motion.div>
-
-            {/* Lieve, betrouwbare paarden */}
-            <motion.div
-              className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              whileHover={{ y: -5 }}
-            >
-              <div className="text-4xl mb-4">🐴</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Lieve, betrouwbare paarden</h3>
-              <p className="text-gray-600 text-sm">Zorgvuldig geselecteerd op karakter</p>
-            </motion.div>
-
-            {/* Kleine groepen */}
-            <motion.div
-              className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              whileHover={{ y: -5 }}
-            >
-              <div className="text-4xl mb-4">👥</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Kleinere groepen</h3>
-              <p className="text-gray-600 text-sm">Zodat iedereen voldoende aandacht krijgt</p>
-            </motion.div>
-          </div>
-
-          {/* Focus op plezier en vertrouwen */}
-          <motion.div
-            className="bg-white rounded-3xl shadow-2xl p-8 md:p-12"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="text-center mb-8">
-              <motion.div
-                className="inline-flex items-center gap-3 mb-4"
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <Star className="w-8 h-8 text-emerald-600" />
-                <h3 className="text-3xl font-bold text-gray-900">Focus op plezier, vertrouwen en band</h3>
-                <Heart className="w-8 h-8 text-emerald-600" />
-              </motion.div>
-              <p className="text-lg text-gray-600 mb-6">
-                Bij ons draait het niet alleen om techniek, maar vooral om de verbinding tussen jou en je paard
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-              <div className="flex flex-col items-center">
-                <div className="text-4xl mb-3">😊</div>
-                <h4 className="text-lg font-bold text-gray-900 mb-2">Plezier</h4>
-                <p className="text-sm text-gray-600">Leren moet leuk zijn - dat is onze filosofie</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="text-4xl mb-3">🤝</div>
-                <h4 className="text-lg font-bold text-gray-900 mb-2">Vertrouwen</h4>
-                <p className="text-sm text-gray-600">Opbouwen van vertrouwen tussen ruiter en paard</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="text-4xl mb-3">💕</div>
-                <h4 className="text-lg font-bold text-gray-900 mb-2">Band</h4>
-                <p className="text-sm text-gray-600">Een fijne band met je paard opbouwen</p>
-              </div>
-            </div>
-
-            {/* CTA Button */}
-            <div className="text-center mt-8">
-              <Link href="/lessen">
+              <Link href="/pensionstalling">
                 <motion.button
-                  className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:from-pink-600 hover:to-rose-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="btn-kersttrui-alt rounded-xl px-8 py-4 text-lg font-bold"
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  🎯 Bekijk Alle Lessen
+                  <span>Bekijk pensionstalling</span>
                 </motion.button>
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Statistics Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+      <section
+        className={`relative py-16 ${
+          isFeestdagenHero
+            ? 'z-30 overflow-visible bg-transparent'
+            : 'bg-gray-50'
+        }`}
+      >
+        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-12 text-center">
+            <h2
+              className={`mb-4 text-3xl font-bold ${
+                isFeestdagenHero ? 'text-white' : 'text-gray-900'
+              }`}
+            >
               Manege Duikse Hoef in Cijfers
             </h2>
-            <p className="text-lg text-gray-600">
+            <p
+              className={`text-lg ${isFeestdagenHero ? 'text-white' : 'text-gray-600'}`}
+            >
               Ontdek wat ons tot een bijzondere manege maakt
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Manegepaarden */}
-            <motion.div 
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {/* Jaren Ervaring */}
+            <motion.div
               className="text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="text-4xl md:text-5xl font-bold text-pink-600 mb-2">
-                <AnimatedCounter end={9} />
+              <div
+                className={`mb-2 text-4xl font-bold md:text-5xl ${
+                  isFeestdagenHero ? 'text-white' : 'text-pink-600'
+                }`}
+              >
+                <AnimatedCounter end={20} />+
               </div>
-              <div className="text-gray-600 font-medium">
-                Manegepaarden
+              <div
+                className={`font-medium ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-600'
+                }`}
+              >
+                Jaren Ervaring
               </div>
             </motion.div>
-            
-            {/* Jaren Ervaring */}
-            <motion.div 
+
+            {/* Tevreden Ruiters */}
+            <motion.div
               className="text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <div className="text-4xl md:text-5xl font-bold text-pink-600 mb-2">
-                <AnimatedCounter end={20} />+
-              </div>
-              <div className="text-gray-600 font-medium">
-                Jaren Ervaring
-              </div>
-            </motion.div>
-            
-            {/* Tevreden Ruiters */}
-            <motion.div 
-              className="text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <div className="text-4xl md:text-5xl font-bold text-pink-600 mb-2">
+              <div
+                className={`mb-2 text-4xl font-bold md:text-5xl ${
+                  isFeestdagenHero ? 'text-white' : 'text-pink-600'
+                }`}
+              >
                 <AnimatedCounter end={100} />+
               </div>
-              <div className="text-gray-600 font-medium">
+              <div
+                className={`font-medium ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-600'
+                }`}
+              >
                 Tevreden Ruiters
               </div>
             </motion.div>
@@ -662,20 +705,26 @@ export default function Home() {
       </section>
 
       {/* Main Content Grid - Onze Diensten */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-            
+      <section
+        className={`relative py-20 ${
+          isFeestdagenHero
+            ? 'z-30 overflow-visible bg-transparent'
+            : 'bg-white'
+        }`}
+      >
+        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
             {/* Lessen */}
-            <motion.div 
-              className="text-center group flex flex-col h-full"
+            <motion.div
+              className="group flex h-full flex-col text-center"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               whileHover={{ y: -10 }}
             >
               <div className="relative mb-6">
-                <div className="w-full h-64 rounded-2xl overflow-hidden group-hover:shadow-xl transition-all duration-300">
+                <div className="h-64 w-full overflow-hidden rounded-2xl transition-all duration-300 group-hover:shadow-xl">
                   <Image
                     src="/1020@2x.jpg"
                     alt="Manege Duikse Hoef - Paardrijlessen"
@@ -684,74 +733,48 @@ export default function Home() {
                   />
                 </div>
                 <motion.div
-                  className="absolute -top-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center"
+                  className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500"
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  <Heart className="w-5 h-5 text-white" />
+                  <Heart className="h-5 w-5 text-white" />
                 </motion.div>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Lessen</h3>
-              <p className="text-gray-600 mb-6 flex-grow">Groepslessen voor volwassenen, privé- en duo-lessen op aanvraag</p>
+              <h3
+                className={`mb-4 text-2xl font-bold ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                Lessen
+              </h3>
+              <p
+                className={`mb-6 flex-grow ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-600'
+                }`}
+              >
+                Lessen volgen is niet meer mogelijk. Lees hier meer over ons nieuwe hoofdstuk.
+              </p>
               <Link href="/lessen" className="mt-auto">
-                <motion.button 
-                  className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-emerald-600 hover:to-teal-600 transition-all duration-300 shadow-lg hover:shadow-xl w-full"
+                <motion.button
+                  className="w-full rounded-xl bg-gradient-to-r from-stone-500 to-stone-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:from-stone-600 hover:to-stone-700 hover:shadow-xl"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  BEKIJK LESSEN
+                  Niet meer mogelijk
                 </motion.button>
               </Link>
             </motion.div>
 
-            {/* Buitenritten */}
-            <motion.div 
-              className="text-center group flex flex-col h-full"
+            {/* Pensionstalling — midden */}
+            <motion.div
+              className="group flex h-full flex-col text-center"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               whileHover={{ y: -10 }}
             >
               <div className="relative mb-6">
-                <div className="w-full h-64 rounded-2xl overflow-hidden group-hover:shadow-xl transition-all duration-300">
-                  <Image
-                    src="/buitenrit-nature.jpg"
-                    alt="Manege Duikse Hoef - Buitenritten"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <motion.div
-                  className="absolute -top-2 -right-2 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-                >
-                  <Users className="w-5 h-5 text-white" />
-                </motion.div>
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Buitenritten</h3>
-              <p className="text-gray-600 mb-6 flex-grow">Geniet van prachtige buitenritten door het bos en de natuur</p>
-              <Link href="/buitenritten" className="mt-auto">
-                <motion.button 
-                  className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-600 transition-all duration-300 shadow-lg hover:shadow-xl w-full"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  BEKIJK RITTEN
-                </motion.button>
-              </Link>
-            </motion.div>
-
-            {/* Pensionstalling */}
-            <motion.div 
-              className="text-center group flex flex-col h-full"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ y: -10 }}
-            >
-              <div className="relative mb-6">
-                <div className="w-full h-64 rounded-2xl overflow-hidden group-hover:shadow-xl transition-all duration-300">
+                <div className="h-64 w-full overflow-hidden rounded-2xl transition-all duration-300 group-hover:shadow-xl">
                   <Image
                     src="/pensionstalling-bg.jpg"
                     alt="Manege Duikse Hoef - Pensionstalling"
@@ -760,77 +783,109 @@ export default function Home() {
                   />
                 </div>
                 <motion.div
-                  className="absolute -top-2 -right-2 w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center"
+                  className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-orange-500"
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 2, repeat: Infinity, delay: 1 }}
                 >
-                  <Shield className="w-5 h-5 text-white" />
+                  <Shield className="h-5 w-5 text-white" />
                 </motion.div>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Pensionstalling</h3>
-              <p className="text-gray-600 mb-6 flex-grow">Half pension voor je paard met moderne faciliteiten</p>
+              <h3
+                className={`mb-4 text-2xl font-bold ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                Pensionstalling
+              </h3>
+              <p
+                className={`mb-6 flex-grow ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-600'
+                }`}
+              >
+                Half pension voor je paard met moderne faciliteiten
+              </p>
               <Link href="/pensionstalling" className="mt-auto">
-                <motion.button 
-                  className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-orange-600 hover:to-red-600 transition-all duration-300 shadow-lg hover:shadow-xl w-full"
+                <motion.button
+                  className="btn-kersttrui w-full rounded-xl px-6 py-3 font-semibold"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  BEKIJK PENSION
+                  <span>Bekijk meer</span>
                 </motion.button>
               </Link>
             </motion.div>
 
-            {/* Onze Paarden */}
-            <motion.div 
-              className="text-center group flex flex-col h-full"
+            {/* Buitenritten */}
+            <motion.div
+              className="group flex h-full flex-col text-center"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
               whileHover={{ y: -10 }}
             >
               <div className="relative mb-6">
-                <div className="w-full h-64 rounded-2xl overflow-hidden group-hover:shadow-xl transition-all duration-300">
+                <div className="h-64 w-full overflow-hidden rounded-2xl transition-all duration-300 group-hover:shadow-xl">
                   <Image
-                    src="/google-photos/Mooie foto.png"
-                    alt="Manege Duikse Hoef - Onze paarden"
+                    src="/buitenrit-nature.jpg"
+                    alt="Manege Duikse Hoef - Buitenritten"
                     fill
                     className="object-cover"
                   />
                 </div>
                 <motion.div
-                  className="absolute -top-2 -right-2 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center"
+                  className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-green-500"
                   animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: 2 }}
+                  transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
                 >
-                  <Heart className="w-5 h-5 text-white" />
+                  <Users className="h-5 w-5 text-white" />
                 </motion.div>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Onze Paarden</h3>
-              <p className="text-gray-600 mb-6 flex-grow">Maak kennis met onze lieve en betrouwbare manegepaarden</p>
-              <Link href="/onze-paarden" className="mt-auto">
-                <motion.button 
-                  className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-indigo-600 transition-all duration-300 shadow-lg hover:shadow-xl w-full"
+              <h3
+                className={`mb-4 text-2xl font-bold ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                Buitenritten
+              </h3>
+              <p
+                className={`mb-6 flex-grow ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-600'
+                }`}
+              >
+                Buitenritten boeken is niet meer mogelijk. Bedankt voor alle mooie ritten samen.
+              </p>
+              <Link href="/buitenritten" className="mt-auto">
+                <motion.button
+                  className="w-full rounded-xl bg-gradient-to-r from-stone-500 to-stone-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:from-stone-600 hover:to-stone-700 hover:shadow-xl"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  ONTDEK PAARDEN
+                  Niet meer mogelijk
                 </motion.button>
               </Link>
             </motion.div>
-
           </div>
         </div>
       </section>
 
 
       {/* Uitgebreide Faciliteiten Sectie */}
-      <section className="py-20 bg-white relative overflow-hidden">
+      <section
+        className={`relative py-20 ${
+          isFeestdagenHero
+            ? 'z-30 overflow-visible bg-transparent'
+            : 'overflow-hidden bg-white'
+        }`}
+      >
+        {isFeestdagenHero && <KerstslingerBar placement="top" />}
         {/* Background Elements */}
         <div className="absolute inset-0">
           {[...Array(12)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-3 h-3 bg-emerald-300 rounded-full opacity-30"
+              className={`absolute h-3 w-3 rounded-full opacity-30 ${
+                isFeestdagenHero ? 'bg-white' : 'bg-emerald-300'
+              }`}
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
@@ -858,26 +913,37 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <motion.div
-              className="inline-flex items-center gap-3 mb-6"
+              className="mb-6 inline-flex items-center gap-3"
               animate={{ rotate: [0, 2, -2, 0] }}
               transition={{ duration: 6, repeat: Infinity }}
             >
-              <Shield className="w-10 h-10 text-pink-600" />
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-                Onze <span className="text-pink-600">Top Faciliteiten</span>
+              <Shield className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-pink-600'}`} />
+              <h2
+                className={`text-4xl font-bold md:text-5xl ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                Onze{' '}
+                <span className={isFeestdagenHero ? 'text-white' : 'text-pink-600'}>
+                  Top Faciliteiten
+                </span>
               </h2>
-              <Award className="w-10 h-10 text-pink-600" />
+              <Award className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-pink-600'}`} />
             </motion.div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p
+              className={`mx-auto max-w-3xl text-xl ${
+                isFeestdagenHero ? 'text-white' : 'text-gray-600'
+              }`}
+            >
               Alles wat je paard nodig heeft op één prachtige locatie in Loon op Zand
             </p>
           </motion.div>
 
           {/* Facilities Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <div className="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {/* Binnenbak */}
             <motion.div
-              className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
+              className="rounded-2xl bg-white p-6 shadow-xl transition-all duration-500 hover:shadow-2xl"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -1005,7 +1071,14 @@ export default function Home() {
       </section>
 
       {/* Google Reviews Carousel Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 relative overflow-hidden">
+      <section
+        className={`relative py-20 ${
+          isFeestdagenHero
+            ? 'z-30 overflow-visible bg-transparent'
+            : 'overflow-hidden bg-gradient-to-br from-gray-50 to-blue-50'
+        }`}
+      >
+        {isFeestdagenHero && <KerstslingerBar placement="top" />}
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             className="text-center mb-16"
@@ -1018,13 +1091,29 @@ export default function Home() {
               animate={{ rotate: [0, 2, -2, 0] }}
               transition={{ duration: 6, repeat: Infinity }}
             >
-              <Star className="w-10 h-10 text-blue-600" />
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-                Wat Onze <span className="text-blue-600">Ruiters</span> Zeggen
+              <Star
+                className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-blue-600'}`}
+              />
+              <h2
+                className={`text-4xl font-bold md:text-5xl ${
+                  isFeestdagenHero ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                Wat Onze{' '}
+                <span className={isFeestdagenHero ? 'text-white' : 'text-blue-600'}>
+                  Ruiters
+                </span>{' '}
+                Zeggen
               </h2>
-              <Star className="w-10 h-10 text-blue-600" />
+              <Star
+                className={`h-10 w-10 ${isFeestdagenHero ? 'text-white' : 'text-blue-600'}`}
+              />
             </motion.div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p
+              className={`mx-auto max-w-3xl text-xl ${
+                isFeestdagenHero ? 'text-white' : 'text-gray-600'
+              }`}
+            >
               Echte verhalen van echte mensen - lees onze Google Reviews
             </p>
           </motion.div>
@@ -1032,8 +1121,16 @@ export default function Home() {
           {/* Scrolling Reviews Container */}
           <div className="relative">
             {/* Gradient Overlays - alleen aan de zijkanten */}
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none"></div>
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none"></div>
+            <div
+              className={`pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-32 bg-gradient-to-r to-transparent ${
+                isFeestdagenHero ? 'from-[#143221]' : 'from-gray-50'
+              }`}
+            />
+            <div
+              className={`pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-32 bg-gradient-to-l to-transparent ${
+                isFeestdagenHero ? 'from-[#143221]' : 'from-gray-50'
+              }`}
+            />
             
             {/* Google Reviews Endless Scroll */}
             <GoogleReviews 
@@ -1045,7 +1142,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Footer />
     </>
   )
 }

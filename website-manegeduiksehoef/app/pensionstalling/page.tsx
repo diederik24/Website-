@@ -2,12 +2,21 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { CheckCircle, Phone, Mail, MapPin, Heart, Shield, Users, Home, TreePine, Waves, ArrowRight, CheckCircle2, MessageCircle, AlertCircle } from 'lucide-react'
+import { CheckCircle, Phone, Mail, MapPin, Heart, Shield, Users, Home, TreePine, Waves, ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import AnimatedButton from '@/components/AnimatedButton'
-import Footer from '@/components/Footer'
+import KerstslingerBar from '@/components/KerstslingerBar'
+
+function isFeestdagenPeriode(date = new Date()) {
+  const year = date.getFullYear()
+  const start = new Date(year, 11, 1, 0, 0, 0, 0)
+  const end = new Date(year, 11, 26, 23, 59, 59, 999)
+  return date >= start && date <= end
+}
 
 export default function PensionPage() {
+  const isFeestdagen = isFeestdagenPeriode()
+
   const faciliteiten = [
     "Binnenbak van 20 x 40 m met fijne bodem",
     "Buitenbak van 20 x 60 m – altijd goed te rijden, het hele jaar door",
@@ -36,10 +45,9 @@ export default function PensionPage() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
+      {/* Hero: z-0 zodat sneeuw eroverheen valt (zoals home) */}
+      <section className="relative z-0 overflow-hidden pt-32 pb-20">
+        <div className="absolute inset-0 z-0 overflow-hidden">
           <Image
             src="/pensionstalling-bg.jpg"
             alt="Pensionstalling buitenbak verlicht"
@@ -47,98 +55,115 @@ export default function PensionPage() {
             className="object-cover"
             priority
           />
-          {/* Overlay with beautiful filter */}
-          <div className="absolute inset-0 bg-gradient-to-br from-pink-900/70 via-purple-800/60 to-indigo-900/70"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+          {/* Kerstige overlay: diepgroen + zachte kerstrood */}
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#143221]/75 via-[#1a3d28]/45 to-[#b21911]/40"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2818]/55 via-transparent to-[#b21911]/15"
+            aria-hidden="true"
+          />
         </div>
-        
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+
+        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+            <h1 className="mb-6 text-4xl font-bold text-white md:text-6xl">
               Pensionstalling Loon op Zand
-              <span className="block text-2xl md:text-3xl text-pink-300 mt-2">
+              <span className="mt-2 block text-2xl text-[#b21911] md:text-3xl">
                 Direct aan het bos - Kaatsheuvel
               </span>
             </h1>
-            
-            <div className="text-3xl md:text-4xl font-bold text-white mb-4">
-              €420<span className="text-xl text-pink-300">/maand</span>
+
+            <div className="mb-4 text-3xl font-bold text-white md:text-4xl">
+              €420<span className="text-xl text-[#b21911]">/maand</span>
             </div>
-            
-            <p className="text-lg text-white/90 mb-8">
+
+            <p className="mb-8 text-lg text-white/90">
               Half Pension - Pensionstalling aan bos in Loon op Zand, ideaal voor buitenritten door de Drunense Duinen
             </p>
-
           </motion.div>
         </div>
       </section>
+      <div className="relative z-40 h-0 overflow-visible">
+        <KerstslingerBar placement="top" />
+      </div>
 
-      {/* Belangrijke Mededeling */}
-      <section className="py-12 bg-gradient-to-br from-pink-50 via-rose-50 to-pink-100 relative overflow-hidden">
-        {/* Decoratieve achtergrond elementen */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-64 h-64 bg-pink-400 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-64 h-64 bg-rose-400 rounded-full blur-3xl"></div>
-        </div>
-        
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
+      {/* Beschikbaarheid — feestdagen: lager i.v.m. kerstslinger */}
+      <section
+        className={`relative px-6 pb-4 ${
+          isFeestdagen ? 'z-30 mt-16' : 'z-20 -mt-8'
+        }`}
+      >
+        <div className="max-w-4xl mx-auto">
           <motion.div
-            className="bg-gradient-to-br from-white to-pink-50 rounded-2xl shadow-2xl p-8 border-2 border-pink-200 relative overflow-hidden"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="rounded-2xl border border-pink-100 bg-white p-6 md:p-8 shadow-xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
           >
-            {/* Decoratieve accent lijn */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500"></div>
-            
-            <div className="flex flex-col md:flex-row items-start gap-6">
-              {/* Icon container */}
-              <motion.div
-                className="flex-shrink-0"
-                initial={{ rotate: -10 }}
-                animate={{ rotate: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <AlertCircle className="w-9 h-9 text-white" />
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-start gap-3">
+                <CheckCircle className="mt-1 h-6 w-6 shrink-0 text-green-500" strokeWidth={2} />
+                <div>
+                  <div className="mb-2 inline-flex items-center rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-600">
+                    Plek beschikbaar
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 md:text-2xl">
+                    Er is weer ruimte in onze pensionstalling
+                  </h3>
+                  <p className="mt-2 text-gray-600 leading-relaxed">
+                    Half pension vanaf €420 per maand, direct aan het bos in Loon op Zand.
+                    Neem contact op om de mogelijkheden te bespreken.
+                  </p>
                 </div>
-              </motion.div>
-              
-              {/* Content */}
-              <div className="flex-1">
-                <motion.h3
-                  className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 flex items-center gap-2"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
+              </div>
+
+              <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto md:min-w-[240px] md:flex-col">
+                <motion.a
+                  href="tel:+31683013509"
+                  className="group flex items-center gap-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 px-4 py-3.5 text-white shadow-lg shadow-pink-200/60 transition-shadow duration-300 hover:shadow-xl hover:shadow-pink-300/70"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <span className="bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-                    Belangrijke Mededeling
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur-sm">
+                    <Phone className="h-5 w-5" strokeWidth={2.25} />
                   </span>
-                </motion.h3>
-                <motion.p
-                  className="text-gray-700 text-lg md:text-xl leading-relaxed"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
+                  <span className="min-w-0 text-left">
+                    <span className="block text-sm font-bold leading-tight">Bel ons</span>
+                    <span className="block truncate text-xs text-white/85">+31 683013509</span>
+                  </span>
+                </motion.a>
+                <motion.a
+                  href="mailto:info@manegeduiksehoef.nl"
+                  className="group flex items-center gap-3 rounded-2xl border border-pink-100 bg-white px-4 py-3.5 shadow-md transition-all duration-300 hover:border-pink-200 hover:bg-pink-50 hover:shadow-lg"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  Op dit moment zit onze stalling vol. Hou het in de gaten voor in de toekomst als er weer plekken vrij zijn.
-                </motion.p>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 text-white shadow-sm">
+                    <Mail className="h-5 w-5" strokeWidth={2.25} />
+                  </span>
+                  <span className="min-w-0 text-left">
+                    <span className="block text-sm font-bold leading-tight text-gray-900">Mail ons</span>
+                    <span className="block truncate text-xs text-pink-600">info@manegeduiksehoef.nl</span>
+                  </span>
+                </motion.a>
               </div>
             </div>
-            
-            {/* Decoratieve bottom accent */}
-            <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-pink-300 to-transparent"></div>
           </motion.div>
         </div>
       </section>
 
       {/* Half Pension Uitleg */}
-      <section className="py-20 bg-white">
+      <section
+        className={`relative z-30 py-20 ${
+          isFeestdagen ? 'bg-transparent' : 'bg-[#143221]'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -147,7 +172,11 @@ export default function PensionPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-pink-600 mb-8">
+            <h2
+              className={`mb-8 text-3xl font-bold md:text-4xl ${
+                isFeestdagen ? 'text-white' : 'text-pink-600'
+              }`}
+            >
               Half pension – zo verdelen we de zorg
             </h2>
           </motion.div>
@@ -199,18 +228,33 @@ export default function PensionPage() {
       </section>
 
       {/* Foto Grid */}
-      <section className="py-20 bg-white">
+      <section
+        className={`relative z-30 py-20 ${
+          isFeestdagen ? 'bg-transparent' : 'bg-[#143221]'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Onze <span className="text-pink-600">Rij</span>faciliteiten
+            <h2
+              className={`mb-4 text-3xl font-bold md:text-4xl ${
+                isFeestdagen ? 'text-white' : 'text-gray-900'
+              }`}
+            >
+              Onze{' '}
+              <span className={isFeestdagen ? 'text-white' : 'text-pink-600'}>
+                Rij
+              </span>
+              faciliteiten
             </h2>
-            <p className="text-lg text-gray-600">
+            <p
+              className={`text-lg ${isFeestdagen ? 'text-white' : 'text-gray-600'}`}
+            >
               Moderne en verlichte rijfaciliteiten voor optimale training. Pensionstalling in Loon op Zand met binnen- en buitenbak, direct aan het bos gelegen voor buitenritten naar Kaatsheuvel en de Drunense Duinen.
             </p>
           </motion.div>
@@ -353,32 +397,43 @@ export default function PensionPage() {
       </section>
 
       {/* Faciliteiten */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
+      <section
+        className={`relative z-30 py-20 ${
+          isFeestdagen ? 'bg-transparent' : 'bg-gray-50'
+        }`}
+      >
+        <div className="mx-auto max-w-6xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="mb-16 text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-              <span className="text-pink-600">Onze</span> Faciliteiten
+            <h2
+              className={`mb-8 text-3xl font-bold md:text-4xl ${
+                isFeestdagen ? 'text-white' : 'text-gray-900'
+              }`}
+            >
+              <span className={isFeestdagen ? 'text-white' : 'text-pink-600'}>
+                Onze
+              </span>{' '}
+              Faciliteiten
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {faciliteiten.map((faciliteit, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: Math.min(index * 0.05, 0.4) }}
                 viewport={{ once: true }}
-                className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300"
+                className="rounded-xl bg-white p-6 shadow-md transition-shadow duration-300 hover:shadow-lg"
               >
                 <div className="flex items-start">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                  <CheckCircle className="mr-3 mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                   <span className="text-gray-700">{faciliteit}</span>
                 </div>
               </motion.div>
@@ -431,7 +486,6 @@ export default function PensionPage() {
         </div>
       </section>
 
-      <Footer />
     </>
   )
 }

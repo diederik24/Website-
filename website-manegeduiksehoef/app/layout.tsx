@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar'
 import BackToTop from '@/components/BackToTop'
 import BackgroundEffects from '@/components/BackgroundEffects'
 import PerformanceMonitor from '@/components/PerformanceMonitor'
+import FeestdagenSiteChrome from '@/components/FeestdagenSiteChrome'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
@@ -154,11 +155,11 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <div className="min-h-screen relative">
+        <div className="relative min-h-screen">
           <BackgroundEffects />
           <Navbar />
           <main className="relative z-10">
-            {children}
+            <FeestdagenSiteChrome>{children}</FeestdagenSiteChrome>
           </main>
           <BackToTop />
           <PerformanceMonitor />

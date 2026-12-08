@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <rect width="72" height="72" fill="#9e1610"/>
+  <!-- Breisteek raster -->
+  <defs>
+    <pattern id="knit" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2v3H0z" fill="#b21911"/>
+      <path d="M2 1h2v3H2z" fill="#8f140e"/>
+    </pattern>
+  </defs>
+  <rect width="72" height="72" fill="url(#knit)" opacity="0.85"/>
+  <!-- Bovenste Nordische band -->
+  <rect y="6" width="72" height="8" fill="#f3ebe3"/>
+  <path fill="#143221" d="M0 6l6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4v4l-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4V6z"/>
+  <rect y="14" width="72" height="2" fill="#143221"/>
+  <!-- Midden: kerstbomen + diamanten -->
+  <g fill="#f3ebe3">
+    <!-- bomen -->
+    <path d="M12 28l-5 10h3l-3 8h10l-3-8h3z"/>
+    <path d="M36 28l-5 10h3l-3 8h10l-3-8h3z"/>
+    <path d="M60 28l-5 10h3l-3 8h10l-3-8h3z"/>
+  </g>
+  <g fill="#143221">
+    <rect x="10.5" y="46" width="3" height="4"/>
+    <rect x="34.5" y="46" width="3" height="4"/>
+    <rect x="58.5" y="46" width="3" height="4"/>
+  </g>
+  <g fill="#f3ebe3">
+    <path d="M24 34l4-6 4 6-4 6z"/>
+    <path d="M48 34l4-6 4 6-4 6z"/>
+  </g>
+  <g fill="#143221">
+    <path d="M26 34l2-3 2 3-2 3z"/>
+    <path d="M50 34l2-3 2 3-2 3z"/>
+  </g>
+  <!-- Sneeuw -->
+  <g fill="#f3ebe3">
+    <circle cx="6" cy="24" r="1.2"/>
+    <circle cx="20" cy="22" r="1"/>
+    <circle cx="30" cy="25" r="1.2"/>
+    <circle cx="42" cy="22" r="1"/>
+    <circle cx="54" cy="24" r="1.2"/>
+    <circle cx="66" cy="23" r="1"/>
+  </g>
+  <!-- Onderband zigzag -->
+  <rect y="54" width="72" height="2" fill="#143221"/>
+  <path fill="#f3ebe3" d="M0 56h72v4H0z"/>
+  <path fill="#143221" d="M0 56l4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3v3l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3V56z"/>
+  <rect y="64" width="72" height="3" fill="#6e100b"/>
+  <rect y="68" width="72" height="4" fill="#8f140e"/>
+</svg>

@@ -5,10 +5,29 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Facebook, Instagram, Mail, Phone, MapPin, Clock } from 'lucide-react'
 
+function isFeestdagenPeriode(date = new Date()) {
+  const year = date.getFullYear()
+  const start = new Date(year, 11, 1, 0, 0, 0, 0)
+  const end = new Date(year, 11, 26, 23, 59, 59, 999)
+  return date >= start && date <= end
+}
+
 export default function Footer() {
+  const showKerstslinger = isFeestdagenPeriode()
+
   return (
-    <footer className="bg-gradient-to-r from-pink-500 to-rose-500 text-white py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer
+      className={`relative z-30 overflow-visible py-16 text-white ${
+        showKerstslinger ? 'bg-transparent' : 'bg-[#143221]'
+      }`}
+    >
+      {showKerstslinger && (
+        <div
+          className="kerstslinger pointer-events-none absolute left-0 top-0 z-40 w-full -translate-y-[42%]"
+          aria-hidden="true"
+        />
+      )}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left Column - Address and Contact */}
           <motion.div

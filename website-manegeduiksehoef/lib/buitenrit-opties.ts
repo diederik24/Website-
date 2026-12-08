@@ -94,3 +94,21 @@ export function formatBuitenritOptieLabel(optie: BuitenritOptie): string {
   const typeLabel = optie.type === 'prive' ? 'Privérit' : 'Groepsrit'
   return `${typeLabel} – ${optie.niveau}`
 }
+
+export function getRitPrijsPerPersoon(ritOptieId?: string | null): number {
+  return getBuitenritOptie(ritOptieId)?.prijsNumber ?? 0
+}
+
+export function berekenAanmeldingOmzet(ritOptieId: string | null | undefined, aantalPersonen: number): number {
+  const prijs = getRitPrijsPerPersoon(ritOptieId)
+  const personen = Number(aantalPersonen) || 0
+  return Math.round(prijs * personen * 100) / 100
+}
+
+export function formatEuro(amount: number): string {
+  return new Intl.NumberFormat('nl-NL', {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(amount)
+}
+
