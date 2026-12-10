@@ -80,7 +80,7 @@ export default function PensionPage() {
             </h1>
 
             <div className="mb-4 text-3xl font-bold text-white md:text-4xl">
-              €420<span className="text-xl text-[#b21911]">/maand</span>
+              €450<span className="text-xl text-[#b21911]">/maand</span>
             </div>
 
             <p className="mb-8 text-lg text-white/90">
@@ -117,7 +117,7 @@ export default function PensionPage() {
                     Er is weer ruimte in onze pensionstalling
                   </h3>
                   <p className="mt-2 text-gray-600 leading-relaxed">
-                    Half pension vanaf €420 per maand, direct aan het bos in Loon op Zand.
+                    Half pension vanaf €450 per maand, direct aan het bos in Loon op Zand.
                     Neem contact op om de mogelijkheden te bespreken.
                   </p>
                 </div>
@@ -458,9 +458,9 @@ export default function PensionPage() {
             maar ook direct toegang heeft tot prachtige buitenritten door de Drunense Duinen. De pensionstalling aan bos biedt de perfecte combinatie 
             van comfort voor je paard en gemak voor buitenritten richting Kaatsheuvel en de Drunense Duinen.
           </p>
-          <h3>Half Pension vanaf €420 per maand</h3>
+          <h3>Half Pension vanaf €450 per maand</h3>
           <p>
-            Onze pensionstalling in Loon op Zand biedt half pension vanaf €420 per maand. Dit betekent dat wij zorgen voor 3-4 keer per dag hooi, 
+            Onze pensionstalling in Loon op Zand biedt half pension vanaf €450 per maand. Dit betekent dat wij zorgen voor 3-4 keer per dag hooi, 
             dagelijks buiten zetten, binnen zetten op doordeweekse dagen, en verzorging van weidegang. Jij verzorgt dagelijks de stal uitmesten en 
             binnen halen in het weekend. Perfect voor paardenliefhebbers uit Loon op Zand, Kaatsheuvel en omgeving.
           </p>

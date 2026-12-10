@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Alegreya, Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import './spectacular-effects.css'
@@ -9,6 +9,7 @@ import BackgroundEffects from '@/components/BackgroundEffects'
 import PerformanceMonitor from '@/components/PerformanceMonitor'
 import FeestdagenSiteChrome from '@/components/FeestdagenSiteChrome'
 const inter = Inter({ subsets: ['latin'] })
+const alegreya = Alegreya({ subsets: ['latin'], weight: ['700'], variable: '--font-alegreya' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://manegeduiksehoef.nl'),
@@ -154,7 +155,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} ${alegreya.variable}`}>
         <div className="relative min-h-screen">
           <BackgroundEffects />
           <Navbar />

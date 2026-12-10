@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Phone, Mail, MapPin, Clock, Instagram, Facebook, Star, ShoppingBag } from 'lucide-react'
+import { Menu, X, Phone, Mail, MapPin, Clock, Instagram, Facebook, Star } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MobileMenu, TouchOptimizedButton } from './MobileOptimizations'
 
@@ -229,20 +229,17 @@ const Navbar = () => {
               </motion.div>
             ))}
             
-            {/* Webshop Button */}
+            {/* Inloggen */}
             <motion.a
-              href="https://shop.manegeduiksehoef.nl"
+              href="https://planning.manegeduiksehoef.nl/inloggen"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-4 py-2 rounded-lg font-semibold hover:from-pink-600 hover:to-rose-600 transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl"
+              className="lesmoment-cta"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
             >
-              <ShoppingBag className="w-4 h-4" />
-              Webshop
+              Inloggen
             </motion.a>
           </div>
 
@@ -345,27 +342,22 @@ const Navbar = () => {
               </motion.div>
             ))}
             
-            {/* Mobile Webshop Button */}
+            {/* Mobile Inloggen */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: navItems.length * 0.1, duration: 0.4, ease: "easeOut" }}
-              className="pt-6"
+              className="flex justify-center pt-6"
             >
-              <TouchOptimizedButton
+              <a
+                href="https://planning.manegeduiksehoef.nl/inloggen"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lesmoment-cta"
                 onClick={() => setIsMenuOpen(false)}
-                className="w-full"
               >
-                <a
-                  href="https://shop.manegeduiksehoef.nl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-5 rounded-2xl font-bold hover:from-pink-600 hover:to-rose-600 transition-all duration-300 flex items-center justify-center gap-3 text-lg shadow-xl hover:shadow-2xl transform hover:scale-105"
-                >
-                  <ShoppingBag className="h-6 w-6 text-white" />
-                  <span>Webshop</span>
-                </a>
-              </TouchOptimizedButton>
+                Inloggen
+              </a>
             </motion.div>
             
             {/* Contact info binnen de scrollbare sectie */}

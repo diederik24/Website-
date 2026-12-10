@@ -3,14 +3,14 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Pensionstalling | Manege Duikse Hoef',
   description:
-    'Half pension vanaf €420 per maand in Loon op Zand, direct aan het bos. Binnenbak, buitenbak en toegang tot de Drunense Duinen.',
+    'Half pension vanaf €450 per maand in Loon op Zand, direct aan het bos. Binnenbak, buitenbak en toegang tot de Drunense Duinen.',
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
     url: 'https://manegeduiksehoef.nl/pensionstalling',
     title: 'Pensionstalling | Manege Duikse Hoef',
     description:
-      'Half pension vanaf €420 per maand in Loon op Zand, direct aan het bos. Binnenbak, buitenbak en toegang tot de Drunense Duinen.',
+      'Half pension vanaf €450 per maand in Loon op Zand, direct aan het bos. Binnenbak, buitenbak en toegang tot de Drunense Duinen.',
     siteName: 'Manege Duikse Hoef',
     images: [
       {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Pensionstalling | Manege Duikse Hoef',
     description:
-      'Half pension vanaf €420 per maand in Loon op Zand, direct aan het bos. Binnenbak, buitenbak en toegang tot de Drunense Duinen.',
+      'Half pension vanaf €450 per maand in Loon op Zand, direct aan het bos. Binnenbak, buitenbak en toegang tot de Drunense Duinen.',
     images: ['https://manegeduiksehoef.nl/images/opengraph-pensionstalling.jpg'],
   },
 }
