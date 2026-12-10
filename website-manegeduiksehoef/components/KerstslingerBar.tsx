@@ -4,6 +4,8 @@ type KerstslingerBarProps = {
   /** 'bottom' = hangt onder een hero; 'top' = boven een sectie */
   placement?: 'bottom' | 'top'
   className?: string
+  /** SVG-silhouet met onderkant in het midden van de slinger */
+  withAchtergrond?: boolean
 }
 
 function isFeestdagenPeriode(date = new Date()) {
@@ -16,6 +18,7 @@ function isFeestdagenPeriode(date = new Date()) {
 export default function KerstslingerBar({
   placement = 'bottom',
   className = '',
+  withAchtergrond = true,
 }: KerstslingerBarProps) {
   if (!isFeestdagenPeriode()) return null
 
@@ -26,8 +29,13 @@ export default function KerstslingerBar({
 
   return (
     <div
-      className={`kerstslinger pointer-events-none ${position} ${className}`}
+      className={`pointer-events-none ${position} ${className}`}
       aria-hidden="true"
-    />
+    >
+      {withAchtergrond && (
+        <div className="kerst-sectie-achtergrond" />
+      )}
+      <div className="kerstslinger relative w-full" />
+    </div>
   )
 }

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Facebook, Instagram, Mail, Phone, MapPin, Clock } from 'lucide-react'
+import KerstslingerBar from '@/components/KerstslingerBar'
 
 function isFeestdagenPeriode(date = new Date()) {
   const year = date.getFullYear()
@@ -21,12 +22,7 @@ export default function Footer() {
         showKerstslinger ? 'bg-transparent' : 'bg-[#143221]'
       }`}
     >
-      {showKerstslinger && (
-        <div
-          className="kerstslinger pointer-events-none absolute left-0 top-0 z-40 w-full -translate-y-[42%]"
-          aria-hidden="true"
-        />
-      )}
+      {showKerstslinger && <KerstslingerBar placement="top" />}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left Column - Address and Contact */}

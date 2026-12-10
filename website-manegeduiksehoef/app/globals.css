@@ -331,6 +331,40 @@ a img {
   pointer-events: none;
 }
 
+/* Silhouet: onderkant precies in het midden van de kerstslinger */
+.kerst-sectie-achtergrond {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 50%;
+  z-index: 0;
+  width: 100%;
+  height: calc(100vw * 514 / 2172);
+  opacity: 0.16;
+  background-image: url('/assets/kerst-achtergrond.svg');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center bottom;
+  pointer-events: none;
+}
+
+/* Kerstbomen achtergrond in mobiel menu */
+.kerst-menu-achtergrond {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  aspect-ratio: 2172 / 514;
+  opacity: 0.16;
+  background-image: url('/assets/kerst-achtergrond.svg');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center bottom;
+  pointer-events: none;
+}
+
 /* Verticale kerstslinger (draait de horizontale asset) */
 .kerstslinger-verticaal {
   --slinger-dikte: clamp(64px, 16vw, 96px);

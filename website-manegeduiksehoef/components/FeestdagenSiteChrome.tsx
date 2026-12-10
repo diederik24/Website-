@@ -32,7 +32,7 @@ export default function FeestdagenSiteChrome({
     <>
       {festive && (
         <>
-          {/* Groen achter de sneeuw */}
+          {/* Groen achter de sneeuw; SVG-silhouet zit bij elke kerstslinger */}
           <div
             className="pointer-events-none fixed inset-0 z-0 bg-[#143221]"
             aria-hidden="true"

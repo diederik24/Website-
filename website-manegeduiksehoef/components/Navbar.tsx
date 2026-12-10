@@ -283,16 +283,31 @@ const Navbar = () => {
       )}
 
       {/* Mobile Navigation Menu */}
-      <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
-        <div className="relative flex h-full flex-col bg-white">
+      <MobileMenu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        panelClassName={
+          isFeestdagen
+            ? 'border-white/15 bg-[#143221]'
+            : 'border-gray-200 bg-white'
+        }
+      >
+        <div
+          className={`relative flex h-full flex-col ${
+            isFeestdagen ? 'bg-[#143221]' : 'bg-white'
+          }`}
+        >
           {isFeestdagen && (
-            <div
-              className="kerstslinger-verticaal -translate-x-1/2"
-              aria-hidden="true"
-            />
+            <>
+              <div
+                className="kerstslinger-verticaal -translate-x-1/2"
+                aria-hidden="true"
+              />
+              <div className="kerst-menu-achtergrond" aria-hidden="true" />
+            </>
           )}
-          {/* Header: wit + kerstlogo zonder kader */}
-          <div className="relative z-10 flex items-center justify-between border-b border-gray-200 bg-white px-5 py-4">
+          {/* Header: kerstlogo zonder kader */}
+          <div className="relative z-10 flex items-center justify-between border-b border-gray-200 bg-[#f3ebe3] px-5 py-4">
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <Image
                 src={navbarLogo}
@@ -314,7 +329,7 @@ const Navbar = () => {
           </div>
           
           {/* Navigation Items */}
-          <div className="flex-1 px-6 py-6 space-y-3 relative z-10 bg-white overflow-y-auto" style={{ 
+          <div className="relative z-10 flex-1 space-y-3 overflow-y-auto bg-transparent px-6 py-6" style={{ 
             paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))',
             maxHeight: 'calc(100vh - 200px)',
             minHeight: 'calc(100vh - 200px)'
@@ -332,10 +347,20 @@ const Navbar = () => {
                 >
                   <Link
                     href={item.href}
-                    className="block px-6 py-4 text-gray-700 hover:text-pink-600 hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50 rounded-2xl transition-all duration-300 font-semibold text-lg border border-transparent hover:border-pink-200 hover:shadow-lg"
+                    className={`block rounded-2xl border border-transparent px-6 py-4 text-lg font-semibold transition-all duration-300 hover:shadow-lg ${
+                      isFeestdagen
+                        ? 'text-white hover:border-white/20 hover:bg-white/10'
+                        : 'text-gray-700 hover:border-pink-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50 hover:text-pink-600'
+                    }`}
                   >
                     <div className="flex items-center gap-4">
-                      <span className="text-pink-600 font-semibold">{item.label}</span>
+                      <span
+                        className={`font-semibold ${
+                          isFeestdagen ? 'text-white' : 'text-pink-600'
+                        }`}
+                      >
+                        {item.label}
+                      </span>
                     </div>
                   </Link>
                 </TouchOptimizedButton>
@@ -365,27 +390,83 @@ const Navbar = () => {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: (navItems.length + 1) * 0.1, duration: 0.4, ease: "easeOut" }}
-              className="pt-6 mt-6 border-t border-pink-200"
+              className={`mt-6 border-t pt-6 ${
+                isFeestdagen ? 'border-white/20' : 'border-pink-200'
+              }`}
             >
               <div className="space-y-4">
-                <h3 className="mb-3 text-lg font-bold text-gray-800">Contact</h3>
+                <h3
+                  className={`mb-3 text-lg font-bold ${
+                    isFeestdagen ? 'text-white' : 'text-gray-800'
+                  }`}
+                >
+                  Contact
+                </h3>
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3 rounded-xl bg-gray-50 p-3 shadow-sm">
-                    <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-full bg-green-100">
-                      <Phone className="h-5 w-5 text-green-600" />
+                  <div
+                    className={`flex items-center gap-3 rounded-xl p-3 shadow-sm ${
+                      isFeestdagen ? 'bg-white/10' : 'bg-gray-50'
+                    }`}
+                  >
+                    <div
+                      className={`flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-full ${
+                        isFeestdagen ? 'bg-[#b21911]' : 'bg-green-100'
+                      }`}
+                    >
+                      <Phone
+                        className={`h-5 w-5 ${
+                          isFeestdagen ? 'text-white' : 'text-green-600'
+                        }`}
+                      />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-gray-800">+31 683013509</p>
-                      <p className="text-sm text-gray-600">Bel ons direct</p>
+                      <p
+                        className={`font-semibold ${
+                          isFeestdagen ? 'text-white' : 'text-gray-800'
+                        }`}
+                      >
+                        +31 683013509
+                      </p>
+                      <p
+                        className={`text-sm ${
+                          isFeestdagen ? 'text-white/70' : 'text-gray-600'
+                        }`}
+                      >
+                        Bel ons direct
+                      </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl bg-gray-50 p-3 shadow-sm">
-                    <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-full bg-blue-100">
-                      <Mail className="h-5 w-5 text-blue-600" />
+                  <div
+                    className={`flex items-center gap-3 rounded-xl p-3 shadow-sm ${
+                      isFeestdagen ? 'bg-white/10' : 'bg-gray-50'
+                    }`}
+                  >
+                    <div
+                      className={`flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-full ${
+                        isFeestdagen ? 'bg-[#b21911]' : 'bg-blue-100'
+                      }`}
+                    >
+                      <Mail
+                        className={`h-5 w-5 ${
+                          isFeestdagen ? 'text-white' : 'text-blue-600'
+                        }`}
+                      />
                     </div>
                     <div className="min-w-0">
-                      <p className="break-all font-semibold text-gray-800">info@manegeduiksehoef.nl</p>
-                      <p className="text-sm text-gray-600">Stuur een e-mail</p>
+                      <p
+                        className={`break-all font-semibold ${
+                          isFeestdagen ? 'text-white' : 'text-gray-800'
+                        }`}
+                      >
+                        info@manegeduiksehoef.nl
+                      </p>
+                      <p
+                        className={`text-sm ${
+                          isFeestdagen ? 'text-white/70' : 'text-gray-600'
+                        }`}
+                      >
+                        Stuur een e-mail
+                      </p>
                     </div>
                   </div>
                 </div>

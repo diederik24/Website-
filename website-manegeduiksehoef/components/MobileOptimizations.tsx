@@ -94,9 +94,15 @@ interface MobileMenuProps {
   isOpen: boolean
   onClose: () => void
   children: React.ReactNode
+  panelClassName?: string
 }
 
-export const MobileMenu = ({ isOpen, onClose, children }: MobileMenuProps) => {
+export const MobileMenu = ({
+  isOpen,
+  onClose,
+  children,
+  panelClassName = 'border-gray-200 bg-white',
+}: MobileMenuProps) => {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
@@ -127,7 +133,7 @@ export const MobileMenu = ({ isOpen, onClose, children }: MobileMenuProps) => {
 
       {/* Menu Panel */}
       <motion.div
-        className="absolute right-0 top-0 h-full w-80 max-w-[85vw] border-l border-gray-200 bg-white shadow-2xl"
+        className={`absolute right-0 top-0 h-full w-80 max-w-[85vw] border-l shadow-2xl ${panelClassName}`}
         initial={{ x: '100%' }}
         animate={{ x: isOpen ? 0 : '100%' }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}

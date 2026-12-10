@@ -90,7 +90,7 @@ export default function PensionPage() {
         </div>
       </section>
       <div className="relative z-40 h-0 overflow-visible">
-        <KerstslingerBar placement="top" />
+        <KerstslingerBar placement="top" withAchtergrond={false} />
       </div>
 
       {/* Beschikbaarheid — feestdagen: lager i.v.m. kerstslinger */}
