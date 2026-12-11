@@ -163,7 +163,7 @@ export default function Home() {
             : 'overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50'
         }`}
       >
-        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        {isFeestdagenHero && <KerstslingerBar placement="top" bomenSide="right" />}
         {/* Background Elements */}
         <div className="absolute inset-0">
           {[...Array(15)].map((_, i) => (
@@ -395,7 +395,7 @@ export default function Home() {
             : 'overflow-hidden bg-gradient-to-br from-pink-50 to-white'
         }`}
       >
-        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        {isFeestdagenHero && <KerstslingerBar placement="top" bomenSide="left" />}
         {/* Floating Background Elements */}
         <div className="absolute inset-0">
           <motion.div
@@ -413,8 +413,10 @@ export default function Home() {
             }}
           />
           <motion.div
-            className={`absolute right-20 top-40 h-16 w-16 rounded-full opacity-30 ${
-              isFeestdagenHero ? 'bg-white' : 'bg-pink-300'
+            className={`absolute right-20 top-40 h-16 w-16 ${
+              isFeestdagenHero
+                ? 'rotate-[32deg] rounded-full bg-transparent opacity-55 shadow-[inset_-16px_-2px_0_2px_rgba(255,255,255,0.75)]'
+                : 'rounded-full bg-pink-300 opacity-30'
             }`}
             animate={{
               y: [0, 15, 0],
@@ -426,6 +428,7 @@ export default function Home() {
               ease: "easeInOut",
               delay: 1
             }}
+            aria-hidden="true"
           />
           <motion.div
             className={`absolute bottom-20 left-1/4 h-12 w-12 rounded-full opacity-25 ${
@@ -521,7 +524,7 @@ export default function Home() {
             : 'overflow-hidden bg-white'
         }`}
       >
-        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        {isFeestdagenHero && <KerstslingerBar placement="top" bomenSide="right" />}
         {/* Background Elements */}
         <div className="absolute inset-0">
           {[...Array(10)].map((_, i) => (
@@ -618,7 +621,7 @@ export default function Home() {
             : 'bg-gray-50'
         }`}
       >
-        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        {isFeestdagenHero && <KerstslingerBar placement="top" bomenSide="left" />}
         <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12 text-center">
             <h2
@@ -693,7 +696,7 @@ export default function Home() {
             : 'bg-white'
         }`}
       >
-        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        {isFeestdagenHero && <KerstslingerBar placement="top" bomenSide="right" />}
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
             {/* Lessen */}
@@ -858,7 +861,7 @@ export default function Home() {
             : 'overflow-hidden bg-white'
         }`}
       >
-        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        {isFeestdagenHero && <KerstslingerBar placement="top" bomenSide="left" />}
         {/* Background Elements */}
         <div className="absolute inset-0">
           {[...Array(12)].map((_, i) => (
@@ -1059,7 +1062,7 @@ export default function Home() {
             : 'overflow-hidden bg-gradient-to-br from-gray-50 to-blue-50'
         }`}
       >
-        {isFeestdagenHero && <KerstslingerBar placement="top" />}
+        {isFeestdagenHero && <KerstslingerBar placement="top" bomenSide="right" />}
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             className="text-center mb-16"

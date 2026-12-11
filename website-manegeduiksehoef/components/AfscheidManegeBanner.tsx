@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import FeestdagenLottie from '@/components/FeestdagenLottie'
+import KerstBomenSectie from '@/components/KerstBomenSectie'
 
 type AfscheidManegeBannerProps = {
   compact?: boolean
@@ -34,6 +35,7 @@ export default function AfscheidManegeBanner({ compact = false }: AfscheidManege
         showKerstmuts ? 'bg-transparent' : 'bg-[#143221]'
       } ${compact ? 'py-12' : 'py-16 md:py-20'}`}
     >
+      {showKerstmuts && <KerstBomenSectie side="left" />}
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <motion.div
           className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl"

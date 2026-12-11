@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import AfscheidManegeBanner from '@/components/AfscheidManegeBanner'
 import KerstslingerBar from '@/components/KerstslingerBar'
+import KerstBomenSectie from '@/components/KerstBomenSectie'
 
 function isFeestdagenPeriode(date = new Date()) {
   const year = date.getFullYear()
@@ -21,13 +22,14 @@ export default function LessenPage() {
     >
       {isFeestdagen && (
         <div className="relative z-40 h-0 overflow-visible">
-          <KerstslingerBar placement="top" />
+          <KerstslingerBar placement="top" withBomen={false} />
         </div>
       )}
 
       <AfscheidManegeBanner />
 
       <section className="relative z-30 py-16">
+        {isFeestdagen && <KerstBomenSectie side="right" />}
         <div className="mx-auto max-w-4xl px-6">
           <motion.div
             className="space-y-5 rounded-2xl border border-stone-100 bg-white p-8 text-center shadow-xl md:p-10"

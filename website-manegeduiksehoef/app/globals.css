@@ -365,6 +365,68 @@ a img {
   pointer-events: none;
 }
 
+/* Kleine kerstbomen-silhouet, een keer per sectie — boven de slinger-bomen */
+.kerst-bomen-sectie {
+  position: absolute;
+  top: 28%;
+  z-index: 0;
+  width: min(200px, 30vw);
+  aspect-ratio: 1800 / 605.778;
+  background-image: url('/assets/kerst-bomen.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  filter: brightness(0) invert(1);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.kerst-bomen-sectie--right {
+  right: 0.75rem;
+}
+
+.kerst-bomen-sectie--left {
+  left: 0.75rem;
+}
+
+/* Grote kerstbomen-achtergrond in de footer */
+.kerst-bomen-footer-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kerst-bomen-footer {
+  width: min(1400px, 100%);
+  aspect-ratio: 1800 / 605.778;
+  flex-shrink: 0;
+  background-image: url('/assets/kerst-bomen.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  filter: brightness(0) invert(1);
+  opacity: 0.14;
+  transform-origin: center bottom;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    #000 0%,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kerst-bomen-footer {
+    transform: none !important;
+  }
+}
+
 /* Verticale kerstslinger (draait de horizontale asset) */
 .kerstslinger-verticaal {
   --slinger-dikte: clamp(64px, 16vw, 96px);

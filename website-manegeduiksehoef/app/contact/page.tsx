@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react'
+import KerstBomenSectie from '@/components/KerstBomenSectie'
 
 function isFeestdagenPeriode(date = new Date()) {
   const year = date.getFullYear()
@@ -222,9 +223,10 @@ export default function ContactPage() {
 
   return (
     <div
-      className={`min-h-screen pt-32 ${isFeestdagen ? 'bg-transparent' : 'bg-[#143221]'}`}
+      className={`relative min-h-screen pt-32 ${isFeestdagen ? 'bg-transparent' : 'bg-[#143221]'}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      {isFeestdagen && <KerstBomenSectie side="right" />}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           className="text-center mb-16"

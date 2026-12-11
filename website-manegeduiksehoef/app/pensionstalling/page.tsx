@@ -6,6 +6,7 @@ import { CheckCircle, Phone, Mail, MapPin, Heart, Shield, Users, Home, TreePine,
 import Link from 'next/link'
 import AnimatedButton from '@/components/AnimatedButton'
 import KerstslingerBar from '@/components/KerstslingerBar'
+import KerstBomenSectie from '@/components/KerstBomenSectie'
 
 function isFeestdagenPeriode(date = new Date()) {
   const year = date.getFullYear()
@@ -47,6 +48,7 @@ export default function PensionPage() {
     <>
       {/* Hero: z-0 zodat sneeuw eroverheen valt (zoals home) */}
       <section className="relative z-0 overflow-hidden pt-32 pb-20">
+        {isFeestdagen && <KerstBomenSectie side="left" />}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Image
             src="/pensionstalling-bg.jpg"
@@ -90,7 +92,7 @@ export default function PensionPage() {
         </div>
       </section>
       <div className="relative z-40 h-0 overflow-visible">
-        <KerstslingerBar placement="top" withAchtergrond={false} />
+        <KerstslingerBar placement="top" withAchtergrond={false} withBomen={false} />
       </div>
 
       {/* Beschikbaarheid — feestdagen: lager i.v.m. kerstslinger */}
@@ -99,6 +101,7 @@ export default function PensionPage() {
           isFeestdagen ? 'z-30 mt-16' : 'z-20 -mt-8'
         }`}
       >
+        {isFeestdagen && <KerstBomenSectie side="right" />}
         <div className="max-w-4xl mx-auto">
           <motion.div
             className="rounded-2xl border border-pink-100 bg-white p-6 md:p-8 shadow-xl"
@@ -164,6 +167,7 @@ export default function PensionPage() {
           isFeestdagen ? 'bg-transparent' : 'bg-[#143221]'
         }`}
       >
+        {isFeestdagen && <KerstBomenSectie side="left" />}
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -233,6 +237,7 @@ export default function PensionPage() {
           isFeestdagen ? 'bg-transparent' : 'bg-[#143221]'
         }`}
       >
+        {isFeestdagen && <KerstBomenSectie side="right" />}
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -402,6 +407,7 @@ export default function PensionPage() {
           isFeestdagen ? 'bg-transparent' : 'bg-gray-50'
         }`}
       >
+        {isFeestdagen && <KerstBomenSectie side="left" />}
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

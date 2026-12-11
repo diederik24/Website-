@@ -19,7 +19,25 @@ export default function Footer() {
         showKerstslinger ? 'bg-transparent' : 'bg-[#143221]'
       }`}
     >
-      {showKerstslinger && <KerstslingerBar placement="top" />}
+      {showKerstslinger && (
+        <>
+          <div className="kerst-bomen-footer-wrap" aria-hidden="true">
+            <motion.div
+              className="kerst-bomen-footer"
+              animate={{
+                rotate: [-0.5, 0.5, -0.35, 0.4, -0.5],
+                y: [0, -5, -1, -4, 0],
+              }}
+              transition={{
+                duration: 14,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
+          </div>
+          <KerstslingerBar placement="top" withBomen={false} />
+        </>
+      )}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left Column - Address and Contact */}

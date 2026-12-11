@@ -19,7 +19,7 @@ export default function BuitenrittenPage() {
     >
       {isFeestdagen && (
         <div className="relative z-40 h-0 overflow-visible">
-          <KerstslingerBar placement="top" />
+          <KerstslingerBar placement="top" withBomen={false} />
         </div>
       )}
 
