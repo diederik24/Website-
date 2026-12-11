@@ -4,13 +4,7 @@ import { useLayoutEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Footer from '@/components/Footer'
 import SnowfallLottie from '@/components/SnowfallLottie'
-
-function isFeestdagenPeriode(date = new Date()) {
-  const year = date.getFullYear()
-  const start = new Date(year, 11, 1, 0, 0, 0, 0)
-  const end = new Date(year, 11, 26, 23, 59, 59, 999)
-  return date >= start && date <= end
-}
+import { isFeestdagenPeriode, isJuridischePagina } from '@/lib/feestdagen'
 
 export default function FeestdagenSiteChrome({
   children,
@@ -19,30 +13,30 @@ export default function FeestdagenSiteChrome({
 }) {
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith('/admin')
-  const festive = !isAdmin && isFeestdagenPeriode()
+  const inFeestdagen = !isAdmin && isFeestdagenPeriode()
+  const juridisch = isJuridischePagina(pathname)
+  // Op juridische pagina's: wel nav-feestdagenstyling, geen sneeuw/groene site-achtergrond
+  const showSiteChrome = inFeestdagen && !juridisch
 
   useLayoutEffect(() => {
-    document.documentElement.classList.toggle('feestdagen', festive)
+    document.documentElement.classList.toggle('feestdagen', inFeestdagen)
     return () => {
       document.documentElement.classList.remove('feestdagen')
     }
-  }, [festive])
+  }, [inFeestdagen])
 
   return (
     <>
-      {festive && (
+      {showSiteChrome && (
         <>
-          {/* Groen achter de sneeuw; SVG-silhouet zit bij elke kerstslinger */}
           <div
             className="pointer-events-none fixed inset-0 z-0 bg-[#143221]"
             aria-hidden="true"
           />
-          {/* Sneeuw vóór groen, achter content */}
           <SnowfallLottie />
         </>
       )}
-      {/* Geen z-10 wrapper: hero kan onder sneeuw, content erboven */}
-      <div className={festive ? 'feestdagen' : undefined}>{children}</div>
+      <div className={showSiteChrome ? 'feestdagen' : undefined}>{children}</div>
       {!isAdmin && <Footer />}
     </>
   )

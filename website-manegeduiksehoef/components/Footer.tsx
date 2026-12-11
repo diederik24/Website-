@@ -4,17 +4,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Facebook, Instagram, Mail, Phone, MapPin, Clock } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import KerstslingerBar from '@/components/KerstslingerBar'
-
-function isFeestdagenPeriode(date = new Date()) {
-  const year = date.getFullYear()
-  const start = new Date(year, 11, 1, 0, 0, 0, 0)
-  const end = new Date(year, 11, 26, 23, 59, 59, 999)
-  return date >= start && date <= end
-}
+import { isFeestdagenPeriode, isJuridischePagina } from '@/lib/feestdagen'
 
 export default function Footer() {
-  const showKerstslinger = isFeestdagenPeriode()
+  const pathname = usePathname()
+  const showKerstslinger =
+    isFeestdagenPeriode() && !isJuridischePagina(pathname)
 
   return (
     <footer
@@ -173,15 +170,40 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
         >
-          <div className="flex flex-col md:flex-row justify-between items-center">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <motion.p 
               className="text-white/80 text-sm"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.9 }}
             >
-              Copyright © 2025 Manege Duikse Hoef
+              Copyright © {new Date().getFullYear()} Manege Duikse Hoef
             </motion.p>
+            <motion.div
+              className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.95 }}
+            >
+              <Link
+                href="/privacy"
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/cookies"
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                Cookies
+              </Link>
+              <Link
+                href="/algemene-voorwaarden"
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                Voorwaarden
+              </Link>
+            </motion.div>
             <motion.div 
               className="flex space-x-6 mt-4 md:mt-0"
               initial={{ opacity: 0, y: 20 }}
